@@ -46,7 +46,7 @@
       <button class="card" data-go="audio">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
         <div class="body"><div class="t">音频转 MP3</div>
-          <div class="d">m4a / wav / amr 统一转成 mp3</div></div>
+          <div class="d">多选批量转 mp3，可打包或存 U 盘</div></div>
         <span class="chev">›</span>
       </button>
 
@@ -304,24 +304,33 @@
       <div class="panel">
         <label class="filebox" for="audio-input">
           <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
-          <strong>选择音频文件</strong><span>m4a、wav、mp3、ogg、aac、amr</span>
+          <strong>选择音频文件（可多选）</strong><span>m4a、wav、flac、ogg、aac、amr、mp3 都行，一次最多 50 个</span>
         </label>
-        <input type="file" id="audio-input" accept="audio/*,.m4a,.amr,.wav,.mp3,.ogg,.aac,.flac" style="display:none">
+        <input type="file" id="audio-input" multiple accept="audio/*,.m4a,.amr,.wav,.mp3,.ogg,.aac,.flac,.opus,.wma,.kgm,.ncm,.qmc,.qmc0,.qmc3,.qmcflac,.mgg,.mflac" style="display:none">
+        <div class="audio-summary" id="audio-summary"></div>
         <div class="flist" id="audio-list"></div>
         <div class="rows">
-          <div class="row"><span class="k">码率</span><span class="v" id="opt-bitrate"></span></div>
+          <div class="row"><span class="k">音质</span><span class="v" id="opt-bitrate"></span></div>
           <div class="row"><span class="k">声道</span><span class="v" id="opt-channel"></span></div>
         </div>
-        <button class="btn-block" id="btn-audio" disabled>转换并下载</button>
+        <div class="preset-desc" id="audio-quality-desc"></div>
+        <button class="btn-block" id="btn-audio" disabled>批量转换</button>
+        <button class="btn-block alt" id="btn-audio-folder" disabled>选择文件夹 / U盘直接保存</button>
+        <div class="preset-desc" id="audio-folder-note"></div>
       </div>
-      <div class="tip">转换在手机本地完成，文件不外传。<b>超过 30 分钟的录音会很慢</b>，建议分段处理；amr 这类少见格式部分手机系统解不了，会提示失败。</div>
+      <div class="tip">
+        <b>怎么选音质：</b>96 / 128 省空间，适合录音、语音；<b>192 均衡推荐</b>，日常听歌、放 U 盘选它；320 高音质但文件明显变大。原文件音质本来就差时，调到 320 也不会变好，只是文件变大；<b>已经是 MP3 的歌不用重复转</b>，直接用原文件就行。<br>
+        <b>平台加密文件转不了：</b>酷狗 kgm、网易云 ncm、QQ 音乐 qmc 这类是平台加密格式，本页不破解、也转不了。请先在原平台里导出成标准 MP3 / FLAC / WAV，再拿来转。<br>
+        <b>放 U 盘：</b>电脑 Chrome 可以点“选择文件夹 / U盘直接保存”，转好的 MP3 直接写进 U 盘；手机网页没法直接写 U 盘，请批量转换后下载 ZIP，解压再复制过去。转换都在本机完成，文件不外传；单个超过 60 分钟会跳过。
+      </div>
     </div>
 
     <div class="prog" id="audio-prog"><i></i></div>
     <div class="status" id="audio-status"></div>
     <div class="result" id="audio-result">
       <div class="rt" id="audio-result-title">转换完成</div>
-      <div class="rw"><span class="nm" id="audio-result-name"></span><button class="linkbtn" id="audio-result-dl">下载</button></div>
+      <div class="rw"><span class="nm" id="audio-result-name"></span><button class="linkbtn" id="audio-result-dl">打包下载 ZIP</button></div>
+      <div class="flist" id="audio-result-list"></div>
     </div>
   </section>
 

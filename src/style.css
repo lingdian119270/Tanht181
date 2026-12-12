@@ -110,6 +110,13 @@
   .frow .sz{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;}
   .frow .x{border:0;background:transparent;color:#B6B1A6;font-size:17px;line-height:1;cursor:pointer;padding:0 2px;}
   .frow .idx{width:18px;font-size:11px;color:var(--ink3);text-align:center;font-variant-numeric:tabular-nums;}
+  .audio-summary{margin:10px 14px 0;font-size:12.5px;color:var(--ink2);display:none;align-items:center;gap:10px;}
+  .audio-summary.on{display:flex;}
+  .audio-summary .grow{flex:1;min-width:0;}
+  .preset-desc{margin:8px 14px 0;font-size:12px;color:var(--ink3);line-height:1.65;}
+  .btn-block.alt{background:#fff;color:var(--accent);border:1px solid #C3D2E2;margin-top:0;}
+  .result .flist{margin:8px 0 0;}
+  .frow .dl{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;flex:0 0 auto;}
 
   .prog{height:6px;background:#E9E6DF;border-radius:6px;overflow:hidden;margin:12px 14px 0;display:none;}
   .prog.on{display:block;}
