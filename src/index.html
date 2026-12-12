@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="theme-color" content="#1677D2">
+<meta name="application-name" content="办公工具箱">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="办公工具箱">
+<meta name="mobile-web-app-capable" content="yes">
 <title>办公工具箱</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAADAFBMVEUPl8sNh8sshdQOes34+/wrs9ASo8oqrdDS5PCv0+ZmpuIAAAAGbc8Ah70tldDE2+xostEoftN6tOQxwdYNishFlNqHuOYuheGJ2uP3qjTyy4Pj7fURiMoOiM4Nh84RkMUQkswOk80AqqoAqv8re84re9IrtM4rtswrudEruNFJoc5Vqv+kzubR29ssfdUrftQtgNosgtpVVapVqqpnr9Jr0t150uCSxd+RwOq46e38w2P90or/4rEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD6z6L+AAABAHRSTlP+/v7///3//////wD///////r//1T/////////HY3bHY3bAwMdVB1Ujdv/A///jt6N2QMD////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnO8xjwAAAWNJREFUeNp1k9dygzAQRXclYYTlQAzu3XFv6T35/+/KIiSB8OTO7ANzztxFGgD1rNaPT6wIt0HKbDpRdwpOasP6rCagDmBHrUBt+qxtBazyXOkoWLdLzmqcOuZw3y8586g2FvDAGPu3AWEJHu+eoyg6OgPyVDjGQkgpRFzlVYGngo6BIuUVXgq81eJ6zGtATeC82aOOtN1OU3pwHLi9ISZE1w51lIKJXVBM60rAph9WF6jYyy1eC00Wjd+DgRwNR0K8+gLmgpQyMTN2DQ0rxLpYmnErGoVA10LCW/YlRsMf0WM9EgzXAhaCW5HkKwzPBTSCv0LjMCQBrfA9/KX6TzHIBrlANAyDANAJl4uMkihJaCQJoS+g9C8qLnBFiD+iMucjGF4KiDeVOB7AzPu+7OEcP8AUalw7lmd7mFxz3VAIwRZUB8AX8hUGZzsFq9yo80LIgp06Af3h88WyxrVw2G/Vi/oDFgkYynSLyPAAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -63,7 +72,7 @@
       </button>
 
       <div class="group-title">表格与识别</div>
-      <button class="card" data-go="excel"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></div><div class="body"><div class="t">Excel 工具</div><div class="d">合并、去重、筛选、按列拆分</div></div><span class="chev">›</span></button>
+      <button class="card" data-go="excel"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></div><div class="body"><div class="t">Excel 工具</div><div class="d">图片转表格、合并、去重、筛选、拆分</div></div><span class="chev">›</span></button>
       <button class="card" data-go="ocr"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 9h10M7 13h7M7 17h4"/></svg></div><div class="body"><div class="t">图片转文字</div><div class="d">中文识别，可复制、转 Word 或表格</div></div><span class="chev">›</span></button>
       <button class="card" data-go="pdfplus"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17h6M12 13v8"/></svg></div><div class="body"><div class="t">PDF 增强</div><div class="d">页码、水印、旋转、删页调序、签名印章</div></div><span class="chev">›</span></button>
       <div class="group-title">日常小工具</div>
@@ -463,7 +472,37 @@
   <!-- ===== Excel ===== -->
   <section id="view-excel" class="view">
     <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>Excel 工具</h1><span style="width:38px"></span></div>
-    <div class="sec"><div class="panel">
+    <div class="sec">
+      <div class="sec-head"><span class="n">01</span><span class="label">图片转表格</span></div>
+      <div class="panel">
+        <label class="filebox image-table-box" for="excel-image-input"><div class="fi">▦</div><strong>选择表格图片 / 拍照</strong><span>本地识别中文和数字，生成可编辑表格</span></label>
+        <input type="file" id="excel-image-input" accept="image/*" multiple style="display:none">
+        <div class="flist" id="excel-image-list"></div>
+        <button class="btn-block" id="btn-excel-image" disabled>开始识别成表格</button>
+        <div class="prog" id="excel-image-prog"><i></i></div>
+        <div class="status" id="excel-image-status">首次使用要下载中文识别组件，建议用 Wi-Fi；之后会缓存。图片不上传。</div>
+        <div class="table-editor" id="excel-image-editor" hidden>
+          <div class="table-editor-head"><strong>检查并修改</strong><span id="excel-image-summary"></span></div>
+          <div class="sheet-wrap" id="excel-image-grid" aria-label="可编辑表格预览"></div>
+          <div class="toolbar wrap table-actions">
+            <button class="btn" id="excel-image-add-row">加一行</button>
+            <button class="btn" id="excel-image-add-col">加一列</button>
+            <button class="btn" id="excel-image-copy">复制表格</button>
+          </div>
+          <details class="tsv-details">
+            <summary>查看 / 修改 TSV 文本</summary>
+            <textarea class="outbox" id="excel-image-tsv" placeholder="识别结果会按行列出现在这里，列与列之间是 Tab。"></textarea>
+          </details>
+          <div class="toolbar wrap table-actions">
+            <button class="btn primary-outline" id="excel-image-xlsx">导出 Excel</button>
+            <button class="btn" id="excel-image-csv">导出 CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="tip">拍的时候尽量正对表格、光线均匀、字占满画面。识别后先在上面改错字和错位，再导出；空单元格会保留。</div>
+
+      <div class="sec-head excel-file-head"><span class="n">02</span><span class="label">处理已有表格</span></div>
+      <div class="panel">
       <label class="filebox" for="excel-input"><div class="fi">▦</div><strong>选择 Excel / CSV</strong><span>可多选；每个文件读取第一张表</span></label>
       <input type="file" id="excel-input" accept=".xlsx,.xls,.csv" multiple style="display:none">
       <div class="flist" id="excel-list"></div>

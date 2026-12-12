@@ -22,3 +22,11 @@ Thumbs.db
 *.log
 *.tmp
 dist/
+
+# make_icons.py 生成的本地 PNG 源文件（已内嵌进 manifest/页面，不入仓库）
+assets/icon-192.png
+assets/icon-512.png
+assets/icon-maskable-512.png
+assets/apple-touch-icon.png
+assets/favicon-16.png
+assets/favicon-32.png

@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="theme-color" content="#1677D2">
+<meta name="application-name" content="办公工具箱">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="办公工具箱">
+<meta name="mobile-web-app-capable" content="yes">
 <title>办公工具箱</title>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAADAFBMVEUPl8sNh8sshdQOes34+/wrs9ASo8oqrdDS5PCv0+ZmpuIAAAAGbc8Ah70tldDE2+xostEoftN6tOQxwdYNishFlNqHuOYuheGJ2uP3qjTyy4Pj7fURiMoOiM4Nh84RkMUQkswOk80AqqoAqv8re84re9IrtM4rtswrudEruNFJoc5Vqv+kzubR29ssfdUrftQtgNosgtpVVapVqqpnr9Jr0t150uCSxd+RwOq46e38w2P90or/4rEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD6z6L+AAABAHRSTlP+/v7///3//////wD///////r//1T/////////HY3bHY3bAwMdVB1Ujdv/A///jt6N2QMD////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnO8xjwAAAWNJREFUeNp1k9dygzAQRXclYYTlQAzu3XFv6T35/+/KIiSB8OTO7ANzztxFGgD1rNaPT6wIt0HKbDpRdwpOasP6rCagDmBHrUBt+qxtBazyXOkoWLdLzmqcOuZw3y8586g2FvDAGPu3AWEJHu+eoyg6OgPyVDjGQkgpRFzlVYGngo6BIuUVXgq81eJ6zGtATeC82aOOtN1OU3pwHLi9ISZE1w51lIKJXVBM60rAph9WF6jYyy1eC00Wjd+DgRwNR0K8+gLmgpQyMTN2DQ0rxLpYmnErGoVA10LCW/YlRsMf0WM9EgzXAhaCW5HkKwzPBTSCv0LjMCQBrfA9/KX6TzHIBrlANAyDANAJl4uMkihJaCQJoS+g9C8qLnBFiD+iMucjGF4KiDeVOB7AzPu+7OEcP8AUalw7lmd7mFxz3VAIwRZUB8AX8hUGZzsFq9yo80LIgp06Af3h88WyxrVw2G/Vi/oDFgkYynSLyPAAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
   :root{
     --bg:#F4F3EF; --surface:#FFFFFF; --ink:#16181C; --ink2:#5B5F66; --ink3:#909396;
@@ -248,6 +257,30 @@
 .brushrow .range{flex:1;width:auto;min-width:0;}
 .row .v .range{min-width:0;}
 .stage .guide{width:46%;height:48%;top:7%;}
+
+
+/* Excel 图片转表格 */
+.excel-file-head{margin-top:22px;}
+.image-table-box{border-color:#B9D7F2;background:#F2F8FE;}
+.image-table-box .fi{background:#1677D2;border-color:#1677D2;color:#fff;font-size:22px;}
+.table-editor{padding:2px 14px 16px;}
+.table-editor-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 8px;}
+.table-editor-head strong{font-size:14px;}
+.table-editor-head span{font-size:12px;color:var(--ink3);text-align:right;}
+.sheet-wrap{max-height:52vh;overflow:auto;border:1px solid #C9DCEC;border-radius:11px;background:#fff;-webkit-overflow-scrolling:touch;}
+.sheet-grid{border-collapse:separate;border-spacing:0;min-width:100%;}
+.sheet-grid th,.sheet-grid td{border-right:1px solid #DCE7F0;border-bottom:1px solid #DCE7F0;padding:0;min-width:92px;max-width:220px;background:#fff;}
+.sheet-grid th{position:sticky;top:0;z-index:1;background:#EAF4FD;color:#155A94;font-size:11px;font-weight:700;text-align:center;padding:5px 6px;}
+.sheet-grid td:first-child,.sheet-grid th:first-child{position:sticky;left:0;z-index:2;min-width:38px;width:38px;background:#F2F7FC;color:var(--ink3);font-size:11px;text-align:center;}
+.sheet-grid th:first-child{z-index:3;background:#DCECF9;}
+.sheet-grid input{width:100%;min-width:92px;border:0;outline:none;background:transparent;padding:8px 9px;font-size:13.5px;line-height:1.35;}
+.sheet-grid input:focus{background:#FFF8E6;box-shadow:inset 0 0 0 2px #F2B544;}
+.sheet-grid tr:first-of-type td input{font-weight:600;}
+.table-actions{padding:10px 0 0;}
+.primary-outline{border-color:#9FC7EC;background:#EAF4FD;color:#155A94;font-weight:700;}
+.tsv-details{margin-top:12px;border:1px solid var(--line2);border-radius:11px;background:#FBFAF7;padding:10px;}
+.tsv-details summary{cursor:pointer;font-size:13px;color:var(--ink2);font-weight:600;}
+.tsv-details .outbox{margin-top:10px;min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;}
 </style>
 </head>
 <body>
@@ -306,7 +339,7 @@
       </button>
 
       <div class="group-title">表格与识别</div>
-      <button class="card" data-go="excel"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></div><div class="body"><div class="t">Excel 工具</div><div class="d">合并、去重、筛选、按列拆分</div></div><span class="chev">›</span></button>
+      <button class="card" data-go="excel"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></div><div class="body"><div class="t">Excel 工具</div><div class="d">图片转表格、合并、去重、筛选、拆分</div></div><span class="chev">›</span></button>
       <button class="card" data-go="ocr"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 9h10M7 13h7M7 17h4"/></svg></div><div class="body"><div class="t">图片转文字</div><div class="d">中文识别，可复制、转 Word 或表格</div></div><span class="chev">›</span></button>
       <button class="card" data-go="pdfplus"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17h6M12 13v8"/></svg></div><div class="body"><div class="t">PDF 增强</div><div class="d">页码、水印、旋转、删页调序、签名印章</div></div><span class="chev">›</span></button>
       <div class="group-title">日常小工具</div>
@@ -706,7 +739,37 @@
   <!-- ===== Excel ===== -->
   <section id="view-excel" class="view">
     <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>Excel 工具</h1><span style="width:38px"></span></div>
-    <div class="sec"><div class="panel">
+    <div class="sec">
+      <div class="sec-head"><span class="n">01</span><span class="label">图片转表格</span></div>
+      <div class="panel">
+        <label class="filebox image-table-box" for="excel-image-input"><div class="fi">▦</div><strong>选择表格图片 / 拍照</strong><span>本地识别中文和数字，生成可编辑表格</span></label>
+        <input type="file" id="excel-image-input" accept="image/*" multiple style="display:none">
+        <div class="flist" id="excel-image-list"></div>
+        <button class="btn-block" id="btn-excel-image" disabled>开始识别成表格</button>
+        <div class="prog" id="excel-image-prog"><i></i></div>
+        <div class="status" id="excel-image-status">首次使用要下载中文识别组件，建议用 Wi-Fi；之后会缓存。图片不上传。</div>
+        <div class="table-editor" id="excel-image-editor" hidden>
+          <div class="table-editor-head"><strong>检查并修改</strong><span id="excel-image-summary"></span></div>
+          <div class="sheet-wrap" id="excel-image-grid" aria-label="可编辑表格预览"></div>
+          <div class="toolbar wrap table-actions">
+            <button class="btn" id="excel-image-add-row">加一行</button>
+            <button class="btn" id="excel-image-add-col">加一列</button>
+            <button class="btn" id="excel-image-copy">复制表格</button>
+          </div>
+          <details class="tsv-details">
+            <summary>查看 / 修改 TSV 文本</summary>
+            <textarea class="outbox" id="excel-image-tsv" placeholder="识别结果会按行列出现在这里，列与列之间是 Tab。"></textarea>
+          </details>
+          <div class="toolbar wrap table-actions">
+            <button class="btn primary-outline" id="excel-image-xlsx">导出 Excel</button>
+            <button class="btn" id="excel-image-csv">导出 CSV</button>
+          </div>
+        </div>
+      </div>
+      <div class="tip">拍的时候尽量正对表格、光线均匀、字占满画面。识别后先在上面改错字和错位，再导出；空单元格会保留。</div>
+
+      <div class="sec-head excel-file-head"><span class="n">02</span><span class="label">处理已有表格</span></div>
+      <div class="panel">
       <label class="filebox" for="excel-input"><div class="fi">▦</div><strong>选择 Excel / CSV</strong><span>可多选；每个文件读取第一张表</span></label>
       <input type="file" id="excel-input" accept=".xlsx,.xls,.csv" multiple style="display:none">
       <div class="flist" id="excel-list"></div>
@@ -3228,10 +3291,35 @@ $('excel-input').onchange=function(e){
     .catch(function(err){hideProg($('excel-prog'));$('excel-status').textContent='读取失败：'+err.message;toast(err.message);});
 };
 function rowsToAoa(headers,rows){return [headers].concat(rows.map(function(r){return headers.map(function(h){return r[h]==null?'':r[h];});}));}
-function csvBlob(headers,rows){
+function csvAoaBlob(aoa){
   function esc(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
-  var text='\ufeff'+rowsToAoa(headers,rows).map(function(r){return r.map(esc).join(',');}).join('\r\n');
+  var text='\ufeff'+(aoa||[]).map(function(r){return r.map(esc).join(',');}).join('\r\n');
   return new Blob([text],{type:'text/csv;charset=utf-8'});
+}
+function csvBlob(headers,rows){return csvAoaBlob(rowsToAoa(headers,rows));}
+function typedCellValue(v){
+  if(typeof v!=='string')return v==null?'':v;
+  var t=v.trim();
+  // 只把无前导零的普通整数/小数转成数字，车号、身份证号等长串保留文本。
+  if(/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(t))return Number(t);
+  return v;
+}
+function rowsForExport(rows){
+  return (rows||[]).map(function(r){return r.map(typedCellValue);});
+}
+async function exportRowsXlsx(rows,filename,sheetTitle){
+  var XLSX=await loadXlsx();
+  var aoa=rowsForExport(rows);
+  var ws=XLSX.utils.aoa_to_sheet(aoa);
+  var cols=aoa.reduce(function(m,r){return Math.max(m,r.length);},0);
+  ws['!cols']=Array.from({length:cols},function(_,j){
+    var len=aoa.reduce(function(m,r){return Math.max(m,String(r[j]==null?'':r[j]).length);},0);
+    return {wch:Math.min(34,Math.max(11,len*1.7+4))};
+  });
+  if(aoa.length>1&&cols)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:aoa.length-1,c:cols-1}})};
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,sheetTitle||'识别结果');
+  saveBlob(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename);
 }
 function sheetName(name,used){
   name=String(name||'表').replace(/[\\/?*\[\]:]/g,'_').slice(0,31)||'表';
@@ -3314,7 +3402,43 @@ function refreshOcrList(){
   $('btn-ocr').disabled=!OcrState.files.length;
 }
 $('ocr-input').onchange=function(e){OcrState.files=OcrState.files.concat(Array.prototype.slice.call(e.target.files||[]));e.target.value='';refreshOcrList();};
-async function ocrCanvas(file){
+function removeLongTableLines(data,width,height){
+  // 表格框线会把整页连成一个大块，Tesseract 很容易只认出几个字。
+  // 只擦掉横贯/竖贯画面且很薄的深色线，普通文字行不会达到这个覆盖率。
+  var rowDark=new Uint32Array(height),colDark=new Uint32Array(width);
+  for(var y=0;y<height;y++){
+    var base=y*width*4;
+    for(var x=0;x<width;x++){
+      if(data[base+x*4]<180){rowDark[y]++;colDark[x]++;}
+    }
+  }
+  function thinRuns(counts,total,need,maxThick){
+    var marked=new Uint8Array(counts.length),start=-1;
+    for(var i=0;i<=counts.length;i++){
+      var hit=i<counts.length&&counts[i]>total*need;
+      if(hit&&start<0)start=i;
+      if(!hit&&start>=0){
+        if(i-start<=maxThick){
+          for(var j=Math.max(0,start-1);j<Math.min(counts.length,i+1);j++)marked[j]=1;
+        }
+        start=-1;
+      }
+    }
+    return marked;
+  }
+  var rows=thinRuns(rowDark,width,0.30,Math.max(8,height*0.018));
+  var cols=thinRuns(colDark,height,0.30,Math.max(8,width*0.012));
+  for(var yy=0;yy<height;yy++){
+    var rowBase=yy*width*4;
+    for(var xx=0;xx<width;xx++){
+      if(rows[yy]||cols[xx]){
+        var idx=rowBase+xx*4;
+        data[idx]=data[idx+1]=data[idx+2]=255;
+      }
+    }
+  }
+}
+async function ocrCanvas(file,mode){
   var decoded=await decodeImageFile(file),dims=imageSize(decoded);
   var k=Math.min(1,2200/Math.max(dims.w,dims.h));
   if(Math.max(dims.w,dims.h)<900)k=Math.min(2,1100/Math.max(dims.w,dims.h));
@@ -3327,65 +3451,172 @@ async function ocrCanvas(file){
     g=Math.max(0,Math.min(255,(g-128)*1.18+128));
     d[i]=d[i+1]=d[i+2]=g;
   }
+  if(mode==='table')removeLongTableLines(d,c.width,c.height);
   ctx.putImageData(id,0,0);return c;
 }
-function wordsToTsv(words){
-  words=(words||[]).filter(function(w){return w.text&&w.text.trim()&&w.bbox;});
-  if(!words.length)return '';
-  var heights=words.map(function(w){return w.bbox.y1-w.bbox.y0;}).sort(function(a,b){return a-b;});
-  var med=heights[Math.floor(heights.length/2)]||20,lines=[];
-  words.sort(function(a,b){return ((a.bbox.y0+a.bbox.y1)/2)-((b.bbox.y0+b.bbox.y1)/2)||a.bbox.x0-b.bbox.x0;});
-  words.forEach(function(w){
-    var cy=(w.bbox.y0+w.bbox.y1)/2,line=null;
-    for(var i=lines.length-1;i>=0;i--){if(Math.abs(lines[i].cy-cy)<med*0.65){line=lines[i];break;}}
-    if(!line){line={cy:cy,words:[]};lines.push(line);}
-    line.words.push(w);line.cy=(line.cy+w.bbox.y0+w.bbox.y1)/3;
+function normalizeOcrCell(text){
+  return String(text||'')
+    .replace(/[０-９]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-0xFEE0);})
+    .replace(/[，]/g,',').replace(/[．]/g,'.').replace(/[：]/g,':').replace(/[％]/g,'%')
+    .replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1')
+    .replace(/\s+/g,' ').trim();
+}
+function joinOcrWords(words){
+  var out='';
+  (words||[]).forEach(function(w){
+    var t=normalizeOcrCell(w.text);if(!t)return;
+    if(out&&/[A-Za-z0-9]$/.test(out)&&/^[A-Za-z0-9]/.test(t))out+=' ';
+    out+=t;
   });
-  return lines.sort(function(a,b){return a.cy-b.cy;}).map(function(line){
-    var ws=line.words.sort(function(a,b){return a.bbox.x0-b.bbox.x0;}),cells=[],cur='',last=null;
-    ws.forEach(function(w){
-      if(last&&w.bbox.x0-last.bbox.x1>med*1.15){cells.push(cur);cur=w.text;}
-      else cur+=(cur&&/[A-Za-z0-9]$/.test(cur)&&/^[A-Za-z0-9]/.test(w.text)?' ':'')+w.text;
-      last=w;
+  return normalizeOcrCell(out);
+}
+function wordsToRows(words){
+  words=(words||[]).filter(function(w){
+    return w&&w.text&&w.text.trim()&&w.bbox&&
+      w.bbox.x1>w.bbox.x0&&w.bbox.y1>w.bbox.y0&&
+      (typeof w.confidence!=='number'||w.confidence>=18);
+  }).map(function(w){
+    return {text:w.text,bbox:w.bbox,confidence:w.confidence,
+      cx:(w.bbox.x0+w.bbox.x1)/2,cy:(w.bbox.y0+w.bbox.y1)/2,
+      w:w.bbox.x1-w.bbox.x0,h:w.bbox.y1-w.bbox.y0};
+  });
+  if(!words.length)return [];
+  var heights=words.map(function(w){return w.h;}).sort(function(a,b){return a-b;});
+  var med=heights[Math.floor(heights.length/2)]||20;
+  words.sort(function(a,b){return a.cy-b.cy||a.bbox.x0-b.bbox.x0;});
+  var lines=[];
+  words.forEach(function(w){
+    var best=null,bestDist=Infinity;
+    lines.forEach(function(line){
+      var dist=Math.abs(line.cy-w.cy);
+      var overlap=Math.min(line.y1,w.bbox.y1)-Math.max(line.y0,w.bbox.y0);
+      if((dist<Math.max(med,w.h)*0.62||overlap>Math.min(line.y1-line.y0,w.h)*0.45)&&dist<bestDist){
+        best=line;bestDist=dist;
+      }
     });
-    if(cur)cells.push(cur);
-    return cells.join('\t');
-  }).join('\n');
+    if(!best){best={cy:w.cy,y0:w.bbox.y0,y1:w.bbox.y1,words:[]};lines.push(best);}
+    best.words.push(w);
+    best.y0=Math.min(best.y0,w.bbox.y0);best.y1=Math.max(best.y1,w.bbox.y1);
+    best.cy=best.words.reduce(function(a,x){return a+x.cy;},0)/best.words.length;
+  });
+  lines.sort(function(a,b){return a.cy-b.cy;});
+  lines.forEach(function(line){line.words.sort(function(a,b){return a.bbox.x0-b.bbox.x0;});});
+
+  // 从各行反复出现的大间距里找列分界；这样某一行中间为空时，后面的列也不会往前串。
+  var gapNeed=Math.max(16,med*0.82),candidates=[];
+  lines.forEach(function(line){
+    for(var i=1;i<line.words.length;i++){
+      var prev=line.words[i-1],cur=line.words[i],gap=cur.bbox.x0-prev.bbox.x1;
+      if(gap>=gapNeed)candidates.push({x:(prev.bbox.x1+cur.bbox.x0)/2,gap:gap});
+    }
+  });
+  candidates.sort(function(a,b){return a.x-b.x;});
+  var clusters=[];
+  candidates.forEach(function(c){
+    var last=clusters[clusters.length-1];
+    if(last&&Math.abs(c.x-last.x)<=Math.max(24,med*1.25)){
+      last.items.push(c);last.x=last.items.reduce(function(a,x){return a+x.x;},0)/last.items.length;
+    }else clusters.push({x:c.x,items:[c]});
+  });
+  var minSupport=lines.length>=3?2:1;
+  var separators=clusters.filter(function(c){return c.items.length>=minSupport;})
+    .map(function(c){return c.x;}).sort(function(a,b){return a-b;});
+  // 分界太密通常是把词间空格误认成列，只保留彼此有足够距离的分界。
+  separators=separators.filter(function(x,i){return i===0||x-separators[i-1]>=Math.max(34,med*1.7);});
+
+  var rows=lines.map(function(line){
+    if(!separators.length){
+      var cells=[],cur=[],last=null;
+      line.words.forEach(function(w){
+        if(last&&w.bbox.x0-last.bbox.x1>=gapNeed){cells.push(joinOcrWords(cur));cur=[];}
+        cur.push(w);last=w;
+      });
+      if(cur.length)cells.push(joinOcrWords(cur));
+      return cells;
+    }
+    var grouped=Array.from({length:separators.length+1},function(){return [];});
+    line.words.forEach(function(w){
+      var col=0;while(col<separators.length&&w.cx>separators[col])col++;
+      grouped[col].push(w);
+    });
+    return grouped.map(joinOcrWords);
+  }).filter(function(r){return r.some(function(c){return c!=='';});});
+
+  var cols=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+  rows=rows.map(function(r){while(r.length<cols)r.push('');return r;});
+  // 去掉整列都空的首尾列，中间空列保留。
+  while(cols>1&&rows.every(function(r){return r[0]==='';})){rows.forEach(function(r){r.shift();});cols--;}
+  while(cols>1&&rows.every(function(r){return r[cols-1]==='';})){rows.forEach(function(r){r.pop();});cols--;}
+  return rows;
+}
+function wordsToTsv(words){
+  return wordsToRows(words).map(function(r){return r.join('\t');}).join('\n');
+}
+function parseTsvRows(text){
+  var rows=String(text||'').replace(/\r\n?/g,'\n').split('\n')
+    .filter(function(line){return line.trim()!=='';})
+    .map(function(line){
+      return (line.indexOf('\t')>=0?line.split('\t'):line.split(/ {2,}/))
+        .map(function(c){return c.trim();});
+    })
+    .filter(function(r){return r.some(function(c){return c!=='';});});
+  var cols=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+  rows.forEach(function(r){while(r.length<cols)r.push('');});
+  return rows;
+}
+async function runOcrFiles(files,mode,hooks){
+  hooks=hooks||{};
+  var onStatus=hooks.status||function(){},onProgress=hooks.progress||function(){};
+  await loadScript(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js');
+  if(!window.Tesseract)throw new Error('识别组件没加载完整');
+  var base=CDN+'tesseract.js@5.1.1/dist/',current=0;
+  onStatus('正在准备中文识别组件，首次下载较久…');
+  var worker=await Tesseract.createWorker('chi_sim',1,{
+    workerPath:base+'worker.min.js',
+    corePath:CDN+'tesseract.js-core@5.1.1',
+    langPath:CDN+'@tesseract.js-data/chi_sim@1.0.0/4.0.0_best_int',
+    logger:function(m){
+      if(m&&typeof m.progress==='number'){
+        var pct=files.length?((current+m.progress)/files.length)*100:m.progress*100;
+        onProgress(Math.max(3,Math.min(96,pct)));
+        onStatus('识别中 '+Math.round(Math.max(0,Math.min(100,pct)))+'%（在手机本地处理）');
+      }
+    }
+  });
+  try{
+    if(worker.setParameters)await worker.setParameters({
+      tessedit_pageseg_mode:mode==='table'?'6':'3',preserve_interword_spaces:'1'
+    });
+    var outputs=[];
+    for(var i=0;i<files.length;i++){
+      current=i;
+      onStatus('正在识别第 '+(i+1)+' / '+files.length+' 张…');
+      var canvas=await ocrCanvas(files[i],mode);
+      var result=await worker.recognize(canvas);
+      var data=result.data||{};
+      var rows=mode==='table'?wordsToRows(data.words):[];
+      var text=mode==='table'
+        ?(rows.length?rows.map(function(r){return r.join('\t');}).join('\n'):(data.text||''))
+        :((data.text||'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1'));
+      outputs.push({file:files[i],text:text.trim(),rows:rows,data:data});
+      current=i+1;onProgress(Math.min(100,current/files.length*100));
+    }
+    return outputs;
+  }finally{try{await worker.terminate();}catch(e){}}
 }
 $('btn-ocr').onclick=async function(){
   if(!OcrState.files.length){toast('先选图片');return;}
   var btn=this;btn.disabled=true;setProg($('ocr-prog'),3);
   try{
-    await loadScript(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js');
-    if(!window.Tesseract)throw new Error('识别组件没加载完整');
-    var base=CDN+'tesseract.js@5.1.1/dist/';
-    $('ocr-status').textContent='正在准备中文识别组件，首次下载较久…';
-    var worker=await Tesseract.createWorker('chi_sim',1,{
-      workerPath:base+'worker.min.js',
-      corePath:CDN+'tesseract.js-core@5.1.1',
-      langPath:CDN+'@tesseract.js-data/chi_sim@1.0.0/4.0.0_best_int',
-      logger:function(m){
-        if(m&&typeof m.progress==='number'){
-          setProg($('ocr-prog'),Math.max(3,Math.min(96,m.progress*100)));
-          $('ocr-status').textContent='识别中 '+Math.round(m.progress*100)+'%（在手机本地处理）';
-        }
-      }
+    var outputs=await runOcrFiles(OcrState.files,OcrState.mode,{
+      status:function(t){$('ocr-status').textContent=t;},
+      progress:function(p){setProg($('ocr-prog'),p);}
     });
-    try{
-      if(worker.setParameters)await worker.setParameters({tessedit_pageseg_mode:OcrState.mode==='table'?'6':'3',preserve_interword_spaces:'1'});
-      var outputs=[];
-      for(var i=0;i<OcrState.files.length;i++){
-        $('ocr-status').textContent='正在识别第 '+(i+1)+' / '+OcrState.files.length+' 张…';
-        var canvas=await ocrCanvas(OcrState.files[i]);
-        var result=await worker.recognize(canvas);
-        var data=result.data||{};
-        var text=OcrState.mode==='table'?(wordsToTsv(data.words)||data.text||''):((data.text||'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1'));
-        outputs.push((OcrState.files.length>1?'【'+OcrState.files[i].name+'】\n':'')+text.trim());
-      }
-      $('ocr-text').value=outputs.join('\n\n').trim();
-      setProg($('ocr-prog'),100);
-      $('ocr-status').textContent=$('ocr-text').value?'识别完成，请检查错字后再使用。':'没识别到文字，换一张更清楚、正一点的图试试。';
-    }finally{try{await worker.terminate();}catch(e){}}
+    $('ocr-text').value=outputs.map(function(o){
+      return (OcrState.files.length>1?'【'+o.file.name+'】\n':'')+o.text;
+    }).join('\n\n').trim();
+    setProg($('ocr-prog'),100);
+    $('ocr-status').textContent=$('ocr-text').value?'识别完成，请检查错字后再使用。':'没识别到文字，换一张更清楚、正一点的图试试。';
   }catch(err){
     $('ocr-status').textContent='识别失败：'+err.message+'。请检查网络后重试，图片没有上传。';
     toast('识别失败，请检查网络后重试');
@@ -3396,13 +3627,111 @@ $('ocr-copy').onclick=function(){var t=$('ocr-text').value;if(!t){toast('还没�
 $('ocr-toword').onclick=function(){var t=$('ocr-text').value;if(!t){toast('还没有识别结果');return;}src.value=t;updateStats();show('word');renderPreview();toast('已送到文字转 Word');};
 $('ocr-txt').onclick=function(){var t=$('ocr-text').value;if(!t){toast('还没有识别结果');return;}saveBlob(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'}),'图片文字.txt');};
 $('ocr-xlsx').onclick=async function(){
-  var t=$('ocr-text').value.trim();if(!t){toast('还没有识别结果');return;}
+  var rows=parseTsvRows($('ocr-text').value);
+  if(!rows.length){toast('还没有识别结果');return;}
+  try{await exportRowsXlsx(rows,'图片表格.xlsx','识别结果');}
+  catch(e){toast('导出失败：'+e.message);}
+};
+
+/* Excel 工具里的图片转表格：复用上面的本地 OCR，只把结果落成可编辑行列。 */
+var ExcelImageState={files:[],rows:[]};
+function refreshExcelImageList(){
+  renderFileList($('excel-image-list'),ExcelImageState.files,function(i){
+    ExcelImageState.files.splice(i,1);refreshExcelImageList();
+  });
+  $('btn-excel-image').disabled=!ExcelImageState.files.length;
+}
+$('excel-image-input').onchange=function(e){
+  ExcelImageState.files=ExcelImageState.files.concat(Array.prototype.slice.call(e.target.files||[]));
+  e.target.value='';refreshExcelImageList();
+};
+function excelImageTsv(){
+  return ExcelImageState.rows.map(function(r){return r.join('\t');}).join('\n');
+}
+function renderExcelImageGrid(syncTsv){
+  var rows=ExcelImageState.rows,wrap=$('excel-image-grid');
+  $('excel-image-editor').hidden=!rows.length;
+  if(syncTsv!==false)$('excel-image-tsv').value=excelImageTsv();
+  if(!rows.length){wrap.innerHTML='';$('excel-image-summary').textContent='';return;}
+  var cols=rows[0].length;
+  $('excel-image-summary').textContent=rows.length+' 行 × '+cols+' 列，点格子就能改';
+  var table=document.createElement('table');table.className='sheet-grid';
+  var thead=document.createElement('thead'),hr=document.createElement('tr');
+  var corner=document.createElement('th');corner.textContent='行';hr.appendChild(corner);
+  for(var j=0;j<cols;j++){
+    var th=document.createElement('th');th.textContent='列 '+(j+1);hr.appendChild(th);
+  }
+  thead.appendChild(hr);table.appendChild(thead);
+  var tbody=document.createElement('tbody');
+  rows.forEach(function(row,i){
+    var tr=document.createElement('tr'),num=document.createElement('td');
+    num.textContent=i+1;tr.appendChild(num);
+    row.forEach(function(cell,j){
+      var td=document.createElement('td'),input=document.createElement('input');
+      input.value=cell;input.setAttribute('aria-label','第 '+(i+1)+' 行第 '+(j+1)+' 列');
+      input.oninput=function(){
+        ExcelImageState.rows[i][j]=input.value;
+        $('excel-image-tsv').value=excelImageTsv();
+      };
+      td.appendChild(input);tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);wrap.innerHTML='';wrap.appendChild(table);
+}
+$('excel-image-tsv').addEventListener('input',function(){
+  ExcelImageState.rows=parseTsvRows(this.value);
+  renderExcelImageGrid(false);
+});
+$('btn-excel-image').onclick=async function(){
+  if(!ExcelImageState.files.length){toast('先选表格图片');return;}
+  var btn=this;btn.disabled=true;setProg($('excel-image-prog'),3);
   try{
-    var XLSX=await loadXlsx();
-    var aoa=t.split(/\n/).map(function(line){return line.split(/\t| {2,}/);});
-    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'识别结果');
-    saveBlob(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'图片表格.xlsx');
-  }catch(e){toast('导出失败：'+e.message);}
+    var outputs=await runOcrFiles(ExcelImageState.files,'table',{
+      status:function(t){$('excel-image-status').textContent=t;},
+      progress:function(p){setProg($('excel-image-prog'),p);}
+    });
+    var rows=[];
+    outputs.forEach(function(o){
+      var part=o.rows&&o.rows.length?o.rows:parseTsvRows(o.text);
+      rows=rows.concat(part);
+    });
+    if(!rows.length)throw new Error('没识别到表格文字，换一张更清楚、正一点的图试试');
+    var cols=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+    rows.forEach(function(r){while(r.length<cols)r.push('');});
+    ExcelImageState.rows=rows;
+    renderExcelImageGrid(true);
+    setProg($('excel-image-prog'),100);
+    $('excel-image-status').textContent='识别完成：'+rows.length+' 行 × '+cols+' 列。请检查错字和错位，改好再导出。';
+    $('excel-image-editor').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    $('excel-image-status').textContent='识别失败：'+err.message+'。请检查网络后重试，图片没有上传。';
+    toast('识别失败，请检查网络后重试');
+  }
+  hideProg($('excel-image-prog'));btn.disabled=false;
+};
+$('excel-image-add-row').onclick=function(){
+  var cols=ExcelImageState.rows.length?ExcelImageState.rows[0].length:1;
+  ExcelImageState.rows.push(Array.from({length:cols},function(){return '';}));
+  renderExcelImageGrid(true);
+};
+$('excel-image-add-col').onclick=function(){
+  if(!ExcelImageState.rows.length)ExcelImageState.rows=[[]];
+  ExcelImageState.rows.forEach(function(r){r.push('');});
+  renderExcelImageGrid(true);
+};
+$('excel-image-copy').onclick=function(){
+  var t=excelImageTsv();if(!t){toast('还没有表格');return;}
+  copyText(t).then(function(){toast('已复制，可粘贴到 Excel');},function(){toast('复制失败，请在 TSV 文本里长按选择');});
+};
+$('excel-image-xlsx').onclick=async function(){
+  if(!ExcelImageState.rows.length){toast('还没有表格');return;}
+  try{await exportRowsXlsx(ExcelImageState.rows,'图片转表格.xlsx','图片转表格');}
+  catch(e){toast('导出失败：'+e.message);}
+};
+$('excel-image-csv').onclick=function(){
+  if(!ExcelImageState.rows.length){toast('还没有表格');return;}
+  saveBlob(csvAoaBlob(rowsForExport(ExcelImageState.rows)),'图片转表格.csv');
 };
 
 /* =========================================================================

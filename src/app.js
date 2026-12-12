@@ -2416,10 +2416,35 @@ $('excel-input').onchange=function(e){
     .catch(function(err){hideProg($('excel-prog'));$('excel-status').textContent='读取失败：'+err.message;toast(err.message);});
 };
 function rowsToAoa(headers,rows){return [headers].concat(rows.map(function(r){return headers.map(function(h){return r[h]==null?'':r[h];});}));}
-function csvBlob(headers,rows){
+function csvAoaBlob(aoa){
   function esc(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
-  var text='\ufeff'+rowsToAoa(headers,rows).map(function(r){return r.map(esc).join(',');}).join('\r\n');
+  var text='\ufeff'+(aoa||[]).map(function(r){return r.map(esc).join(',');}).join('\r\n');
   return new Blob([text],{type:'text/csv;charset=utf-8'});
+}
+function csvBlob(headers,rows){return csvAoaBlob(rowsToAoa(headers,rows));}
+function typedCellValue(v){
+  if(typeof v!=='string')return v==null?'':v;
+  var t=v.trim();
+  // 只把无前导零的普通整数/小数转成数字，车号、身份证号等长串保留文本。
+  if(/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(t))return Number(t);
+  return v;
+}
+function rowsForExport(rows){
+  return (rows||[]).map(function(r){return r.map(typedCellValue);});
+}
+async function exportRowsXlsx(rows,filename,sheetTitle){
+  var XLSX=await loadXlsx();
+  var aoa=rowsForExport(rows);
+  var ws=XLSX.utils.aoa_to_sheet(aoa);
+  var cols=aoa.reduce(function(m,r){return Math.max(m,r.length);},0);
+  ws['!cols']=Array.from({length:cols},function(_,j){
+    var len=aoa.reduce(function(m,r){return Math.max(m,String(r[j]==null?'':r[j]).length);},0);
+    return {wch:Math.min(34,Math.max(11,len*1.7+4))};
+  });
+  if(aoa.length>1&&cols)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:aoa.length-1,c:cols-1}})};
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,sheetTitle||'识别结果');
+  saveBlob(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename);
 }
 function sheetName(name,used){
   name=String(name||'表').replace(/[\\/?*\[\]:]/g,'_').slice(0,31)||'表';
@@ -2502,7 +2527,43 @@ function refreshOcrList(){
   $('btn-ocr').disabled=!OcrState.files.length;
 }
 $('ocr-input').onchange=function(e){OcrState.files=OcrState.files.concat(Array.prototype.slice.call(e.target.files||[]));e.target.value='';refreshOcrList();};
-async function ocrCanvas(file){
+function removeLongTableLines(data,width,height){
+  // 表格框线会把整页连成一个大块，Tesseract 很容易只认出几个字。
+  // 只擦掉横贯/竖贯画面且很薄的深色线，普通文字行不会达到这个覆盖率。
+  var rowDark=new Uint32Array(height),colDark=new Uint32Array(width);
+  for(var y=0;y<height;y++){
+    var base=y*width*4;
+    for(var x=0;x<width;x++){
+      if(data[base+x*4]<180){rowDark[y]++;colDark[x]++;}
+    }
+  }
+  function thinRuns(counts,total,need,maxThick){
+    var marked=new Uint8Array(counts.length),start=-1;
+    for(var i=0;i<=counts.length;i++){
+      var hit=i<counts.length&&counts[i]>total*need;
+      if(hit&&start<0)start=i;
+      if(!hit&&start>=0){
+        if(i-start<=maxThick){
+          for(var j=Math.max(0,start-1);j<Math.min(counts.length,i+1);j++)marked[j]=1;
+        }
+        start=-1;
+      }
+    }
+    return marked;
+  }
+  var rows=thinRuns(rowDark,width,0.30,Math.max(8,height*0.018));
+  var cols=thinRuns(colDark,height,0.30,Math.max(8,width*0.012));
+  for(var yy=0;yy<height;yy++){
+    var rowBase=yy*width*4;
+    for(var xx=0;xx<width;xx++){
+      if(rows[yy]||cols[xx]){
+        var idx=rowBase+xx*4;
+        data[idx]=data[idx+1]=data[idx+2]=255;
+      }
+    }
+  }
+}
+async function ocrCanvas(file,mode){
   var decoded=await decodeImageFile(file),dims=imageSize(decoded);
   var k=Math.min(1,2200/Math.max(dims.w,dims.h));
   if(Math.max(dims.w,dims.h)<900)k=Math.min(2,1100/Math.max(dims.w,dims.h));
@@ -2515,65 +2576,172 @@ async function ocrCanvas(file){
     g=Math.max(0,Math.min(255,(g-128)*1.18+128));
     d[i]=d[i+1]=d[i+2]=g;
   }
+  if(mode==='table')removeLongTableLines(d,c.width,c.height);
   ctx.putImageData(id,0,0);return c;
 }
-function wordsToTsv(words){
-  words=(words||[]).filter(function(w){return w.text&&w.text.trim()&&w.bbox;});
-  if(!words.length)return '';
-  var heights=words.map(function(w){return w.bbox.y1-w.bbox.y0;}).sort(function(a,b){return a-b;});
-  var med=heights[Math.floor(heights.length/2)]||20,lines=[];
-  words.sort(function(a,b){return ((a.bbox.y0+a.bbox.y1)/2)-((b.bbox.y0+b.bbox.y1)/2)||a.bbox.x0-b.bbox.x0;});
-  words.forEach(function(w){
-    var cy=(w.bbox.y0+w.bbox.y1)/2,line=null;
-    for(var i=lines.length-1;i>=0;i--){if(Math.abs(lines[i].cy-cy)<med*0.65){line=lines[i];break;}}
-    if(!line){line={cy:cy,words:[]};lines.push(line);}
-    line.words.push(w);line.cy=(line.cy+w.bbox.y0+w.bbox.y1)/3;
+function normalizeOcrCell(text){
+  return String(text||'')
+    .replace(/[０-９]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-0xFEE0);})
+    .replace(/[，]/g,',').replace(/[．]/g,'.').replace(/[：]/g,':').replace(/[％]/g,'%')
+    .replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1')
+    .replace(/\s+/g,' ').trim();
+}
+function joinOcrWords(words){
+  var out='';
+  (words||[]).forEach(function(w){
+    var t=normalizeOcrCell(w.text);if(!t)return;
+    if(out&&/[A-Za-z0-9]$/.test(out)&&/^[A-Za-z0-9]/.test(t))out+=' ';
+    out+=t;
   });
-  return lines.sort(function(a,b){return a.cy-b.cy;}).map(function(line){
-    var ws=line.words.sort(function(a,b){return a.bbox.x0-b.bbox.x0;}),cells=[],cur='',last=null;
-    ws.forEach(function(w){
-      if(last&&w.bbox.x0-last.bbox.x1>med*1.15){cells.push(cur);cur=w.text;}
-      else cur+=(cur&&/[A-Za-z0-9]$/.test(cur)&&/^[A-Za-z0-9]/.test(w.text)?' ':'')+w.text;
-      last=w;
+  return normalizeOcrCell(out);
+}
+function wordsToRows(words){
+  words=(words||[]).filter(function(w){
+    return w&&w.text&&w.text.trim()&&w.bbox&&
+      w.bbox.x1>w.bbox.x0&&w.bbox.y1>w.bbox.y0&&
+      (typeof w.confidence!=='number'||w.confidence>=18);
+  }).map(function(w){
+    return {text:w.text,bbox:w.bbox,confidence:w.confidence,
+      cx:(w.bbox.x0+w.bbox.x1)/2,cy:(w.bbox.y0+w.bbox.y1)/2,
+      w:w.bbox.x1-w.bbox.x0,h:w.bbox.y1-w.bbox.y0};
+  });
+  if(!words.length)return [];
+  var heights=words.map(function(w){return w.h;}).sort(function(a,b){return a-b;});
+  var med=heights[Math.floor(heights.length/2)]||20;
+  words.sort(function(a,b){return a.cy-b.cy||a.bbox.x0-b.bbox.x0;});
+  var lines=[];
+  words.forEach(function(w){
+    var best=null,bestDist=Infinity;
+    lines.forEach(function(line){
+      var dist=Math.abs(line.cy-w.cy);
+      var overlap=Math.min(line.y1,w.bbox.y1)-Math.max(line.y0,w.bbox.y0);
+      if((dist<Math.max(med,w.h)*0.62||overlap>Math.min(line.y1-line.y0,w.h)*0.45)&&dist<bestDist){
+        best=line;bestDist=dist;
+      }
     });
-    if(cur)cells.push(cur);
-    return cells.join('\t');
-  }).join('\n');
+    if(!best){best={cy:w.cy,y0:w.bbox.y0,y1:w.bbox.y1,words:[]};lines.push(best);}
+    best.words.push(w);
+    best.y0=Math.min(best.y0,w.bbox.y0);best.y1=Math.max(best.y1,w.bbox.y1);
+    best.cy=best.words.reduce(function(a,x){return a+x.cy;},0)/best.words.length;
+  });
+  lines.sort(function(a,b){return a.cy-b.cy;});
+  lines.forEach(function(line){line.words.sort(function(a,b){return a.bbox.x0-b.bbox.x0;});});
+
+  // 从各行反复出现的大间距里找列分界；这样某一行中间为空时，后面的列也不会往前串。
+  var gapNeed=Math.max(16,med*0.82),candidates=[];
+  lines.forEach(function(line){
+    for(var i=1;i<line.words.length;i++){
+      var prev=line.words[i-1],cur=line.words[i],gap=cur.bbox.x0-prev.bbox.x1;
+      if(gap>=gapNeed)candidates.push({x:(prev.bbox.x1+cur.bbox.x0)/2,gap:gap});
+    }
+  });
+  candidates.sort(function(a,b){return a.x-b.x;});
+  var clusters=[];
+  candidates.forEach(function(c){
+    var last=clusters[clusters.length-1];
+    if(last&&Math.abs(c.x-last.x)<=Math.max(24,med*1.25)){
+      last.items.push(c);last.x=last.items.reduce(function(a,x){return a+x.x;},0)/last.items.length;
+    }else clusters.push({x:c.x,items:[c]});
+  });
+  var minSupport=lines.length>=3?2:1;
+  var separators=clusters.filter(function(c){return c.items.length>=minSupport;})
+    .map(function(c){return c.x;}).sort(function(a,b){return a-b;});
+  // 分界太密通常是把词间空格误认成列，只保留彼此有足够距离的分界。
+  separators=separators.filter(function(x,i){return i===0||x-separators[i-1]>=Math.max(34,med*1.7);});
+
+  var rows=lines.map(function(line){
+    if(!separators.length){
+      var cells=[],cur=[],last=null;
+      line.words.forEach(function(w){
+        if(last&&w.bbox.x0-last.bbox.x1>=gapNeed){cells.push(joinOcrWords(cur));cur=[];}
+        cur.push(w);last=w;
+      });
+      if(cur.length)cells.push(joinOcrWords(cur));
+      return cells;
+    }
+    var grouped=Array.from({length:separators.length+1},function(){return [];});
+    line.words.forEach(function(w){
+      var col=0;while(col<separators.length&&w.cx>separators[col])col++;
+      grouped[col].push(w);
+    });
+    return grouped.map(joinOcrWords);
+  }).filter(function(r){return r.some(function(c){return c!=='';});});
+
+  var cols=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+  rows=rows.map(function(r){while(r.length<cols)r.push('');return r;});
+  // 去掉整列都空的首尾列，中间空列保留。
+  while(cols>1&&rows.every(function(r){return r[0]==='';})){rows.forEach(function(r){r.shift();});cols--;}
+  while(cols>1&&rows.every(function(r){return r[cols-1]==='';})){rows.forEach(function(r){r.pop();});cols--;}
+  return rows;
+}
+function wordsToTsv(words){
+  return wordsToRows(words).map(function(r){return r.join('\t');}).join('\n');
+}
+function parseTsvRows(text){
+  var rows=String(text||'').replace(/\r\n?/g,'\n').split('\n')
+    .filter(function(line){return line.trim()!=='';})
+    .map(function(line){
+      return (line.indexOf('\t')>=0?line.split('\t'):line.split(/ {2,}/))
+        .map(function(c){return c.trim();});
+    })
+    .filter(function(r){return r.some(function(c){return c!=='';});});
+  var cols=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+  rows.forEach(function(r){while(r.length<cols)r.push('');});
+  return rows;
+}
+async function runOcrFiles(files,mode,hooks){
+  hooks=hooks||{};
+  var onStatus=hooks.status||function(){},onProgress=hooks.progress||function(){};
+  await loadScript(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js');
+  if(!window.Tesseract)throw new Error('识别组件没加载完整');
+  var base=CDN+'tesseract.js@5.1.1/dist/',current=0;
+  onStatus('正在准备中文识别组件，首次下载较久…');
+  var worker=await Tesseract.createWorker('chi_sim',1,{
+    workerPath:base+'worker.min.js',
+    corePath:CDN+'tesseract.js-core@5.1.1',
+    langPath:CDN+'@tesseract.js-data/chi_sim@1.0.0/4.0.0_best_int',
+    logger:function(m){
+      if(m&&typeof m.progress==='number'){
+        var pct=files.length?((current+m.progress)/files.length)*100:m.progress*100;
+        onProgress(Math.max(3,Math.min(96,pct)));
+        onStatus('识别中 '+Math.round(Math.max(0,Math.min(100,pct)))+'%（在手机本地处理）');
+      }
+    }
+  });
+  try{
+    if(worker.setParameters)await worker.setParameters({
+      tessedit_pageseg_mode:mode==='table'?'6':'3',preserve_interword_spaces:'1'
+    });
+    var outputs=[];
+    for(var i=0;i<files.length;i++){
+      current=i;
+      onStatus('正在识别第 '+(i+1)+' / '+files.length+' 张…');
+      var canvas=await ocrCanvas(files[i],mode);
+      var result=await worker.recognize(canvas);
+      var data=result.data||{};
+      var rows=mode==='table'?wordsToRows(data.words):[];
+      var text=mode==='table'
+        ?(rows.length?rows.map(function(r){return r.join('\t');}).join('\n'):(data.text||''))
+        :((data.text||'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1'));
+      outputs.push({file:files[i],text:text.trim(),rows:rows,data:data});
+      current=i+1;onProgress(Math.min(100,current/files.length*100));
+    }
+    return outputs;
+  }finally{try{await worker.terminate();}catch(e){}}
 }
 $('btn-ocr').onclick=async function(){
   if(!OcrState.files.length){toast('先选图片');return;}
   var btn=this;btn.disabled=true;setProg($('ocr-prog'),3);
   try{
-    await loadScript(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js');
-    if(!window.Tesseract)throw new Error('识别组件没加载完整');
-    var base=CDN+'tesseract.js@5.1.1/dist/';
-    $('ocr-status').textContent='正在准备中文识别组件，首次下载较久…';
-    var worker=await Tesseract.createWorker('chi_sim',1,{
-      workerPath:base+'worker.min.js',
-      corePath:CDN+'tesseract.js-core@5.1.1',
-      langPath:CDN+'@tesseract.js-data/chi_sim@1.0.0/4.0.0_best_int',
-      logger:function(m){
-        if(m&&typeof m.progress==='number'){
-          setProg($('ocr-prog'),Math.max(3,Math.min(96,m.progress*100)));
-          $('ocr-status').textContent='识别中 '+Math.round(m.progress*100)+'%（在手机本地处理）';
-        }
-      }
+    var outputs=await runOcrFiles(OcrState.files,OcrState.mode,{
+      status:function(t){$('ocr-status').textContent=t;},
+      progress:function(p){setProg($('ocr-prog'),p);}
     });
-    try{
-      if(worker.setParameters)await worker.setParameters({tessedit_pageseg_mode:OcrState.mode==='table'?'6':'3',preserve_interword_spaces:'1'});
-      var outputs=[];
-      for(var i=0;i<OcrState.files.length;i++){
-        $('ocr-status').textContent='正在识别第 '+(i+1)+' / '+OcrState.files.length+' 张…';
-        var canvas=await ocrCanvas(OcrState.files[i]);
-        var result=await worker.recognize(canvas);
-        var data=result.data||{};
-        var text=OcrState.mode==='table'?(wordsToTsv(data.words)||data.text||''):((data.text||'').replace(/([\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/g,'$1'));
-        outputs.push((OcrState.files.length>1?'【'+OcrState.files[i].name+'】\n':'')+text.trim());
-      }
-      $('ocr-text').value=outputs.join('\n\n').trim();
-      setProg($('ocr-prog'),100);
-      $('ocr-status').textContent=$('ocr-text').value?'识别完成，请检查错字后再使用。':'没识别到文字，换一张更清楚、正一点的图试试。';
-    }finally{try{await worker.terminate();}catch(e){}}
+    $('ocr-text').value=outputs.map(function(o){
+      return (OcrState.files.length>1?'【'+o.file.name+'】\n':'')+o.text;
+    }).join('\n\n').trim();
+    setProg($('ocr-prog'),100);
+    $('ocr-status').textContent=$('ocr-text').value?'识别完成，请检查错字后再使用。':'没识别到文字，换一张更清楚、正一点的图试试。';
   }catch(err){
     $('ocr-status').textContent='识别失败：'+err.message+'。请检查网络后重试，图片没有上传。';
     toast('识别失败，请检查网络后重试');
@@ -2584,13 +2752,111 @@ $('ocr-copy').onclick=function(){var t=$('ocr-text').value;if(!t){toast('还没�
 $('ocr-toword').onclick=function(){var t=$('ocr-text').value;if(!t){toast('还没有识别结果');return;}src.value=t;updateStats();show('word');renderPreview();toast('已送到文字转 Word');};
 $('ocr-txt').onclick=function(){var t=$('ocr-text').value;if(!t){toast('还没有识别结果');return;}saveBlob(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'}),'图片文字.txt');};
 $('ocr-xlsx').onclick=async function(){
-  var t=$('ocr-text').value.trim();if(!t){toast('还没有识别结果');return;}
+  var rows=parseTsvRows($('ocr-text').value);
+  if(!rows.length){toast('还没有识别结果');return;}
+  try{await exportRowsXlsx(rows,'图片表格.xlsx','识别结果');}
+  catch(e){toast('导出失败：'+e.message);}
+};
+
+/* Excel 工具里的图片转表格：复用上面的本地 OCR，只把结果落成可编辑行列。 */
+var ExcelImageState={files:[],rows:[]};
+function refreshExcelImageList(){
+  renderFileList($('excel-image-list'),ExcelImageState.files,function(i){
+    ExcelImageState.files.splice(i,1);refreshExcelImageList();
+  });
+  $('btn-excel-image').disabled=!ExcelImageState.files.length;
+}
+$('excel-image-input').onchange=function(e){
+  ExcelImageState.files=ExcelImageState.files.concat(Array.prototype.slice.call(e.target.files||[]));
+  e.target.value='';refreshExcelImageList();
+};
+function excelImageTsv(){
+  return ExcelImageState.rows.map(function(r){return r.join('\t');}).join('\n');
+}
+function renderExcelImageGrid(syncTsv){
+  var rows=ExcelImageState.rows,wrap=$('excel-image-grid');
+  $('excel-image-editor').hidden=!rows.length;
+  if(syncTsv!==false)$('excel-image-tsv').value=excelImageTsv();
+  if(!rows.length){wrap.innerHTML='';$('excel-image-summary').textContent='';return;}
+  var cols=rows[0].length;
+  $('excel-image-summary').textContent=rows.length+' 行 × '+cols+' 列，点格子就能改';
+  var table=document.createElement('table');table.className='sheet-grid';
+  var thead=document.createElement('thead'),hr=document.createElement('tr');
+  var corner=document.createElement('th');corner.textContent='行';hr.appendChild(corner);
+  for(var j=0;j<cols;j++){
+    var th=document.createElement('th');th.textContent='列 '+(j+1);hr.appendChild(th);
+  }
+  thead.appendChild(hr);table.appendChild(thead);
+  var tbody=document.createElement('tbody');
+  rows.forEach(function(row,i){
+    var tr=document.createElement('tr'),num=document.createElement('td');
+    num.textContent=i+1;tr.appendChild(num);
+    row.forEach(function(cell,j){
+      var td=document.createElement('td'),input=document.createElement('input');
+      input.value=cell;input.setAttribute('aria-label','第 '+(i+1)+' 行第 '+(j+1)+' 列');
+      input.oninput=function(){
+        ExcelImageState.rows[i][j]=input.value;
+        $('excel-image-tsv').value=excelImageTsv();
+      };
+      td.appendChild(input);tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);wrap.innerHTML='';wrap.appendChild(table);
+}
+$('excel-image-tsv').addEventListener('input',function(){
+  ExcelImageState.rows=parseTsvRows(this.value);
+  renderExcelImageGrid(false);
+});
+$('btn-excel-image').onclick=async function(){
+  if(!ExcelImageState.files.length){toast('先选表格图片');return;}
+  var btn=this;btn.disabled=true;setProg($('excel-image-prog'),3);
   try{
-    var XLSX=await loadXlsx();
-    var aoa=t.split(/\n/).map(function(line){return line.split(/\t| {2,}/);});
-    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'识别结果');
-    saveBlob(new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'图片表格.xlsx');
-  }catch(e){toast('导出失败：'+e.message);}
+    var outputs=await runOcrFiles(ExcelImageState.files,'table',{
+      status:function(t){$('excel-image-status').textContent=t;},
+      progress:function(p){setProg($('excel-image-prog'),p);}
+    });
+    var rows=[];
+    outputs.forEach(function(o){
+      var part=o.rows&&o.rows.length?o.rows:parseTsvRows(o.text);
+      rows=rows.concat(part);
+    });
+    if(!rows.length)throw new Error('没识别到表格文字，换一张更清楚、正一点的图试试');
+    var cols=rows.reduce(function(m,r){return Math.max(m,r.length);},0);
+    rows.forEach(function(r){while(r.length<cols)r.push('');});
+    ExcelImageState.rows=rows;
+    renderExcelImageGrid(true);
+    setProg($('excel-image-prog'),100);
+    $('excel-image-status').textContent='识别完成：'+rows.length+' 行 × '+cols+' 列。请检查错字和错位，改好再导出。';
+    $('excel-image-editor').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    $('excel-image-status').textContent='识别失败：'+err.message+'。请检查网络后重试，图片没有上传。';
+    toast('识别失败，请检查网络后重试');
+  }
+  hideProg($('excel-image-prog'));btn.disabled=false;
+};
+$('excel-image-add-row').onclick=function(){
+  var cols=ExcelImageState.rows.length?ExcelImageState.rows[0].length:1;
+  ExcelImageState.rows.push(Array.from({length:cols},function(){return '';}));
+  renderExcelImageGrid(true);
+};
+$('excel-image-add-col').onclick=function(){
+  if(!ExcelImageState.rows.length)ExcelImageState.rows=[[]];
+  ExcelImageState.rows.forEach(function(r){r.push('');});
+  renderExcelImageGrid(true);
+};
+$('excel-image-copy').onclick=function(){
+  var t=excelImageTsv();if(!t){toast('还没有表格');return;}
+  copyText(t).then(function(){toast('已复制，可粘贴到 Excel');},function(){toast('复制失败，请在 TSV 文本里长按选择');});
+};
+$('excel-image-xlsx').onclick=async function(){
+  if(!ExcelImageState.rows.length){toast('还没有表格');return;}
+  try{await exportRowsXlsx(ExcelImageState.rows,'图片转表格.xlsx','图片转表格');}
+  catch(e){toast('导出失败：'+e.message);}
+};
+$('excel-image-csv').onclick=function(){
+  if(!ExcelImageState.rows.length){toast('还没有表格');return;}
+  saveBlob(csvAoaBlob(rowsForExport(ExcelImageState.rows)),'图片转表格.csv');
 };
 
 /* =========================================================================

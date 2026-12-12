@@ -14,7 +14,7 @@
 | 图片批量 | 压缩、改尺寸、中心裁剪比例、JPG/PNG/WebP、批量改名，多张打包 zip | 自研（Canvas + 手写 ZIP） |
 | 证件照 | 默认蓝底；完整原图本地抠人像后合成，预览即成品；自动对位，可拖动、缩小放大；5 种规格与 6 寸排版 | MediaPipe Selfie Segmentation |
 | 去水印 | 涂抹/框选/移动、缩放平移、放大镜、撤销重做、按住对比原图；用周围画面补齐 | 自研（距离扩散补齐） |
-| Excel 工具 | 多表按表头合并、整行/按列去重、单条件筛选、按列拆分，导出 xlsx/csv | SheetJS |
+| Excel 工具 | 图片/拍照转可编辑表格（本地 OCR，导出 xlsx/csv）；多表按表头合并、整行/按列去重、单条件筛选、按列拆分 | Tesseract.js、SheetJS |
 | 图片转文字 | 中文 OCR、进度、复制、转 Word/txt；表格草稿可导出 Excel | Tesseract.js |
 | PDF 增强 | 页码、中文水印、旋转、删页/调序、手写签名或印章图片放置 | pdf-lib |
 | 二维码 | 文本/链接生成 PNG，识别图片里的二维码 | qrcode-generator、jsQR |
@@ -27,23 +27,26 @@
 
 ```
 office-toolkit/
-├── index.html          # 构建产物：单文件，可直接双击打开 / 上传静态托管
+├── index.html          # 构建产物：内联 css/js，可直接双击打开 / 上传静态托管
+├── manifest.webmanifest # 添加到手机桌面时的名称、主题色与内嵌图标（data URI）
 ├── src/
 │   ├── index.html      # 开发版：外链 css/js，便于阅读和修改
 │   ├── style.css       # 全部样式
 │   └── app.js          # 全部逻辑（DOCX 生成、PDF、音频、图像处理等）
 ├── tools/
-│   └── build.py        # 把 src/ 内联成根目录 index.html
+│   ├── build.py        # 把 src/ 内联成根目录 index.html，并校验内嵌图标
+│   └── make_icons.py   # 重新生成蓝青图标 PNG，并内嵌回 manifest 与页面
 ├── assets/
+│   ├── icon.svg        # SVG favicon（文本文件，随仓库发布）
 │   └── preview.png     # 页面预览图
 └── README.md
 ```
 
-改代码请改 `src/`，然后执行构建，根目录的 `index.html` 会重新生成（单文件版用于发布和离线使用）。
+改代码请改 `src/`，然后执行构建，根目录的 `index.html` 会重新生成。桌面图标 PNG（192 / 512 / maskable 512）以 base64 data URI 内嵌在 `manifest.webmanifest` 里，Apple touch icon（180）与 PNG favicon（32）内嵌在页面 head 里，所以只推送文本文件也不会丢图标、不会黑图标。`assets/icon.svg` 与 `manifest.webmanifest` 是相对路径文本资源，发布时随仓库一起上传；部署在 GitHub Pages 的 `/Tanht181/` 子路径下也能加载。本地 PNG 源文件不在仓库里，需要时运行 `python3 tools/make_icons.py` 重新生成到 `assets/` 并自动刷新内嵌图标（需 Pillow），然后再运行构建。
 
 ## 构建
 
-只依赖 Python 3，不需要 node。
+只依赖 Python 3，不需要 node；构建只校验 SVG、manifest 与内嵌 data URI，不要求本地 PNG 文件存在，干净克隆也能构建。
 
 ```bash
 python3 tools/build.py
@@ -57,10 +60,10 @@ python3 tools/build.py
 3. 等一两分钟，访问 `https://lingdian119270.github.io/Tanht181/`
 
 **Cloudflare Pages / Vercel / Netlify**
-上传整个仓库或 `index.html` 单文件即可，无需构建命令。
+上传整个仓库即可，无需构建命令。只传 `index.html` 也能用工具且带内嵌 favicon/Apple 图标，但添加到桌面时拿不到 manifest，安卓桌面图标可能不完整。
 
 **离线使用**
-把 `index.html` 传到手机，用浏览器打开即可（除 CDN 库需联网外，其余全在本地）。
+把 `index.html` 传到手机，用浏览器打开即可（除 CDN 库需联网外，其余全在本地）；要完整桌面图标，再连同 `assets/icon.svg` 与 `manifest.webmanifest` 一起保留相对位置，PNG 图标已内嵌、无需单独带。
 
 ## 依赖（全部走 CDN，按需懒加载）
 
@@ -87,6 +90,8 @@ python3 tools/build.py
 - **证件照**：选图后先在本地识别人像，识别完成前不生成差结果；预览就是最终合成效果。模型失败可重新识别，颜色识别只是明确提示的备用办法。用原图，别用带边框截图。
 - **去水印**：涂抹、框选、移动三种模式；双指缩放，放大镜避开手指遮挡。处理后可继续修，也可撤销或恢复原图。复杂花纹、人脸和大面积遮挡只能尽量接近。
 - **文件转 PDF**：调用系统打印面板，选“存储为 PDF”。微信等内置浏览器可能没有这个面板，用系统浏览器打开。
+- **图片转表格**：在 Excel 工具顶部选图或拍照，识别前会自动擦掉横贯画面的表格框线，本地识别后先在可编辑格子里改错字、错位，再导出 Excel/CSV；也可展开 TSV 文本整段修改。空单元格会保留，普通数字导出为数字，长车号/身份证号保留文本。
+- **添加到桌面**：已提供蓝青渐变图标、Apple touch icon 与 manifest，PNG 图标内嵌在文本文件里，不怕只推文本丢图。以前添加的黑图标快捷方式可能缓存旧图，更新后请删掉旧快捷方式，再从浏览器重新添加到桌面。
 - **扫描版 PDF** 提不到文字（没有 OCR 层）。
 
 ## 自定义
