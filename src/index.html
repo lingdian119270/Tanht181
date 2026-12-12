@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F3EF">
+<title>办公工具箱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== 首页 ===== -->
+  <section id="view-home" class="view on">
+    <div class="topbar" id="tb-home"><span style="width:38px"></span><h1>办公工具箱</h1><span style="width:38px"></span></div>
+    <div class="hero">
+      <div class="eyebrow">Office Toolkit</div>
+      <h2>把零散的格式活儿<br>一次做干净</h2>
+      <p><span class="dot"></span>文件在手机本地处理，不上传服务器</p>
+    </div>
+
+    <div class="cards">
+      <button class="card" data-go="word">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></div>
+        <div class="body"><div class="t">文字转 Word</div>
+          <div class="d">粘贴文字，套公文体例，导出 .docx</div></div>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="card" data-go="pdf">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M13 4v5h5"/><path d="M8 14h1.5a1.5 1.5 0 0 1 0 3H8zM8 17v2"/></svg></div>
+        <div class="body"><div class="t">PDF 工具</div>
+          <div class="d">合并、拆页、转图片，文件转 PDF，提取文字</div></div>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="card" data-go="audio">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+        <div class="body"><div class="t">音频转 MP3</div>
+          <div class="d">m4a / wav / amr 统一转成 mp3</div></div>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="card" data-go="image">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3 3L16 11l4 4.5"/></svg></div>
+        <div class="body"><div class="t">图片压缩</div>
+          <div class="d">批量压小体积，打包下载</div></div>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="card" data-go="photo">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.2"/><path d="M4.5 20c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
+        <div class="body"><div class="t">证件照</div>
+          <div class="d">换白蓝红底，出一寸二寸和打印版</div></div>
+        <span class="chev">›</span>
+      </button>
+
+      <button class="card" data-go="erase">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H4l9.5-9.5"/><path d="M20.5 8.5a2.1 2.1 0 0 0 0-3l-2-2a2.1 2.1 0 0 0-3 0L8 11l5 5 7.5-7.5z"/><path d="M4 20h16"/></svg></div>
+        <div class="body"><div class="t">去水印</div>
+          <div class="d">涂掉日期戳、水印、多余文字</div></div>
+        <span class="chev">›</span>
+      </button>
+    </div>
+
+    <div class="foot-note">
+      <b>放到桌面当 App 用：</b>iPhone 用 Safari 打开 → 分享 → 添加到主屏幕；安卓用 Chrome 或自带浏览器打开 → 菜单 → 添加到桌面。<br>
+      <b>下载提示：</b>微信里打开可能无法保存文件，请点右上角“用浏览器打开”。
+    </div>
+  </section>
+
+  <!-- ===== 文字转 Word ===== -->
+  <section id="view-word" class="view">
+    <div class="topbar" id="tb-word">
+      <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>文字转 Word</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="n">01</span><span class="label">粘贴或输入文字</span></div>
+      <div class="panel">
+        <textarea id="src" placeholder="把稿子粘贴到这里，或点下方“导入 txt”。&#10;&#10;第一行默认作为文档标题；&#10;以“一、”“（一）”“第一章”开头的行会自动识别成小标题；行首加 @右 靠右（落款）、@顶 顶格、@中 居中、@空 空一行。"></textarea>
+        <div class="panel-foot">
+          <span class="stat"><b id="stat-char">0</b> 字 · <b id="stat-para">0</b> 段</span>
+          <button class="btn" id="btn-import">导入 txt</button>
+          <button class="btn" id="btn-demo">示例</button>
+          <button class="btn" id="btn-clear">清空</button>
+        </div>
+        <div class="panel-foot" style="border-top:1px solid var(--line2);flex-wrap:wrap;gap:6px;">
+          <button class="btn btn-sm" id="btn-tidy">整理空行</button>
+          <button class="btn btn-sm" id="btn-punct">标点转中文</button>
+          <button class="btn btn-sm" id="btn-rmb">金额大写</button>
+          <button class="btn btn-sm" id="btn-copy">复制全文</button>
+        </div>
+      </div>
+      <input type="file" id="file" accept=".txt,text/plain" style="display:none">
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="n">02</span><span class="label">排版</span></div>
+      <div class="panel">
+        <div class="tplgrid" id="seg-preset"></div>
+        <div style="padding:10px 16px 0;font-size:12px;color:var(--ink3);line-height:1.6;" id="tpl-hint">点文种自动套版式；文字框空着时会填一份骨架，改成你的内容就行。</div>
+        <div class="rows">
+          <div class="row"><span class="k">正文字体</span><span class="v" id="opt-font"></span></div>
+          <div class="row"><span class="k">字号</span><span class="v" id="opt-size"></span></div>
+          <div class="row"><span class="k">行距</span><span class="v" id="opt-line"></span></div>
+          <div class="row"><span class="k">缩进</span><span class="v" id="opt-indent"></span></div>
+          <div class="row"><span class="k">页边距</span><span class="v" id="opt-margin"></span></div>
+          <div class="row"><span class="k">页码</span><span class="v only"><span class="sw on" id="sw-page"></span></span></div>
+          <div class="row"><span class="k">识别标题</span><span class="v only"><span class="sw on" id="sw-detect"></span></span></div>
+          <div class="row"><span class="k">文件名</span><span class="v"><input class="nameinput" id="fname" value="未命名文档" maxlength="40"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="n">03</span><span class="label">效果预览</span></div>
+      <div class="preview-wrap">
+        <div class="paper-holder" id="holder"><div class="paper" id="paper"></div><span class="pager" id="pager">约 1 页</span></div>
+      </div>
+      <div class="tip">预览是近似效果，双指可放大查看；实际字距、断行由 Word / WPS 按手机上的字体渲染，会有细微差别。</div>
+    </div>
+
+    <div class="result" id="word-result" style="margin:14px 0 0;">
+      <div class="rt" id="word-result-title">文档已生成</div>
+      <div class="rw"><span class="nm" id="word-result-name"></span><button class="linkbtn" id="word-result-dl">保存文档</button></div>
+    </div>
+
+    <div class="actionbar">
+      <button class="btn-lg" id="btn-export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        生成 Word 文档
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== PDF 工具 ===== -->
+  <section id="view-pdf" class="view">
+    <div class="topbar" id="tb-pdf">
+      <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>PDF 工具</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+    </div>
+
+    <div class="seg standalone-seg scroll" id="pdf-tabs" style="margin:14px 0 0;">
+      <button data-tab="merge" class="on">合并</button>
+      <button data-tab="split">拆页</button>
+      <button data-tab="toimg">转图片</button>
+      <button data-tab="imgpdf">图转PDF</button>
+      <button data-tab="doc">转PDF</button>
+      <button data-tab="text">提文字</button>
+    </div>
+
+    <!-- 合并 -->
+    <div class="pdftab" id="tab-merge">
+      <div class="sec">
+        <div class="panel">
+          <label class="filebox" for="pdf-merge-input">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+            <strong>选择 PDF 文件</strong><span>可一次选多个，按添加顺序合并</span>
+          </label>
+          <input type="file" id="pdf-merge-input" accept="application/pdf,.pdf" multiple style="display:none">
+          <div class="flist" id="merge-list"></div>
+          <button class="btn-block" id="btn-merge" disabled>合并并下载</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 拆页 -->
+    <div class="pdftab" id="tab-split" style="display:none">
+      <div class="sec">
+        <div class="panel">
+          <label class="filebox" for="pdf-split-input">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
+            <strong>选择要拆的 PDF</strong><span>拆成单页，或按页码范围提取</span>
+          </label>
+          <input type="file" id="pdf-split-input" accept="application/pdf,.pdf" style="display:none">
+          <div class="flist" id="split-list"></div>
+          <div class="rows">
+            <div class="row"><span class="k">方式</span><span class="v">
+              <button class="chip on" data-split="each">每页拆开</button>
+              <button class="chip" data-split="range">提取页码</button>
+            </span></div>
+            <div class="row" id="split-range-row" style="display:none"><span class="k">页码</span><span class="v">
+              <input class="nameinput" id="split-range" placeholder="例如 1-3,5" style="text-align:left">
+            </span></div>
+          </div>
+          <button class="btn-block" id="btn-split" disabled>拆分并下载</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 转图片 -->
+    <div class="pdftab" id="tab-toimg" style="display:none">
+      <div class="sec">
+        <div class="panel">
+          <label class="filebox" for="pdf-img-input">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3 3L16 11l4 4.5"/></svg></div>
+            <strong>选择 PDF 文件</strong><span>每页导出一张 PNG 图片</span>
+          </label>
+          <input type="file" id="pdf-img-input" accept="application/pdf,.pdf" style="display:none">
+          <div class="flist" id="img-list"></div>
+          <div class="rows">
+            <div class="row"><span class="k">清晰度</span><span class="v" id="opt-scale"></span></div>
+          </div>
+          <button class="btn-block" id="btn-toimg" disabled>转换并打包下载</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 图片转 PDF -->
+    <div class="pdftab" id="tab-imgpdf" style="display:none">
+      <div class="sec">
+        <div class="panel">
+          <label class="filebox" for="imgpdf-input">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3 3L16 11l4 4.5"/></svg></div>
+            <strong>选择图片</strong><span>可多选，按顺序排成一份 PDF</span>
+          </label>
+          <input type="file" id="imgpdf-input" accept="image/*" multiple style="display:none">
+          <div class="flist" id="imgpdf-list"></div>
+          <div class="rows">
+            <div class="row"><span class="k">页面</span><span class="v" id="opt-pagesize"></span></div>
+          </div>
+          <button class="btn-block" id="btn-imgpdf" disabled>生成 PDF</button>
+        </div>
+        <div class="tip">照片、截图、扫描件都能拼。<b>每页一张图</b>，选 A4 时图片会等比缩放居中，不裁切不变形。</div>
+      </div>
+    </div>
+
+    <!-- 提取文字 -->
+    <div class="pdftab" id="tab-text" style="display:none">
+      <div class="sec">
+        <div class="panel">
+          <label class="filebox" for="pdf-text-input">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 11h14M5 16h9"/></svg></div>
+            <strong>选择 PDF</strong><span>把里面的文字提取出来</span>
+          </label>
+          <input type="file" id="pdf-text-input" accept="application/pdf,.pdf" style="display:none">
+          <div class="flist" id="text-list"></div>
+          <button class="btn-block" id="btn-extract" disabled>提取文字</button>
+          <div style="padding:0 14px 14px">
+            <textarea class="outbox" id="pdf-text" placeholder="提取的文字会出现在这里，可以直接复制，或送去重新排版成 Word。"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn" id="btn-copy-text" style="flex:1">复制文字</button>
+              <button class="btn" id="btn-text-toword" style="flex:1">送去排版</button>
+            </div>
+          </div>
+        </div>
+        <div class="tip">扫描版 PDF（整页是图片）提取不到文字，那种要先做文字识别，目前没做。</div>
+      </div>
+    </div>
+
+    <!-- 文件转 PDF -->
+    <div class="pdftab" id="tab-doc" style="display:none">
+      <div class="sec">
+        <div class="panel">
+          <label class="filebox" for="doc-input">
+            <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+            <strong>选择 txt / docx 文件</strong><span>生成 A4 打印稿，再存为 PDF</span>
+          </label>
+          <input type="file" id="doc-input" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none">
+          <div class="flist" id="doc-list"></div>
+          <button class="btn-block" id="btn-doc" disabled>生成 PDF</button>
+        </div>
+        <div class="tip">网页不能直接写 PDF 文件，这一步会调起手机系统的打印面板，在顶部或底部选<b>“存储为 PDF / 另存为 PDF”</b>就能得到 PDF 文件。</div>
+      </div>
+    </div>
+
+    <div class="prog" id="pdf-prog"><i></i></div>
+    <div class="status" id="pdf-status"></div>
+    <div class="result" id="pdf-result">
+      <div class="rt" id="pdf-result-title">完成</div>
+      <div class="rw"><span class="nm" id="pdf-result-name"></span><button class="linkbtn" id="pdf-result-dl">下载</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 音频转 MP3 ===== -->
+  <section id="view-audio" class="view">
+    <div class="topbar" id="tb-audio">
+      <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>音频转 MP3</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="n">01</span><span class="label">选择音频</span></div>
+      <div class="panel">
+        <label class="filebox" for="audio-input">
+          <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+          <strong>选择音频文件</strong><span>m4a、wav、mp3、ogg、aac、amr</span>
+        </label>
+        <input type="file" id="audio-input" accept="audio/*,.m4a,.amr,.wav,.mp3,.ogg,.aac,.flac" style="display:none">
+        <div class="flist" id="audio-list"></div>
+        <div class="rows">
+          <div class="row"><span class="k">码率</span><span class="v" id="opt-bitrate"></span></div>
+          <div class="row"><span class="k">声道</span><span class="v" id="opt-channel"></span></div>
+        </div>
+        <button class="btn-block" id="btn-audio" disabled>转换并下载</button>
+      </div>
+      <div class="tip">转换在手机本地完成，文件不外传。<b>超过 30 分钟的录音会很慢</b>，建议分段处理；amr 这类少见格式部分手机系统解不了，会提示失败。</div>
+    </div>
+
+    <div class="prog" id="audio-prog"><i></i></div>
+    <div class="status" id="audio-status"></div>
+    <div class="result" id="audio-result">
+      <div class="rt" id="audio-result-title">转换完成</div>
+      <div class="rw"><span class="nm" id="audio-result-name"></span><button class="linkbtn" id="audio-result-dl">下载</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 图片压缩 ===== -->
+  <section id="view-image" class="view">
+    <div class="topbar" id="tb-image">
+      <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>图片压缩</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="n">01</span><span class="label">选择图片</span></div>
+      <div class="panel">
+        <label class="filebox" for="img-input">
+          <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3 3L16 11l4 4.5"/></svg></div>
+          <strong>选择图片</strong><span>可多选，JPG / PNG / WEBP</span>
+        </label>
+        <input type="file" id="img-input" accept="image/*" multiple style="display:none">
+        <div class="flist" id="pic-list"></div>
+        <div class="rows">
+          <div class="row"><span class="k">最长边</span><span class="v" id="opt-maxside"></span></div>
+          <div class="row"><span class="k">画质</span><span class="v" id="opt-quality"></span></div>
+          <div class="row"><span class="k">格式</span><span class="v" id="opt-format"></span></div>
+        </div>
+        <button class="btn-block" id="btn-image" disabled>压缩并下载</button>
+      </div>
+      <div class="tip">多数图片能压掉一半左右的体积，<b>原图不会被改动</b>。多张图片会打包成一个 zip。</div>
+    </div>
+
+    <div class="prog" id="img-prog"><i></i></div>
+    <div class="status" id="img-status"></div>
+    <div class="result" id="img-result">
+      <div class="rt" id="img-result-title">压缩完成</div>
+      <div class="rw"><span class="nm" id="img-result-name"></span><button class="linkbtn" id="img-result-dl">下载</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 证件照 ===== -->
+  <section id="view-photo" class="view">
+    <div class="topbar" id="tb-photo">
+      <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>证件照</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+    </div>
+
+    <div class="sec">
+      <div class="panel">
+        <label class="filebox" for="photo-input" id="photo-pick">
+          <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.2"/><path d="M4.5 20c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
+          <strong>选择一张正面照</strong><span>正对镜头、光线均匀，最好站在干净墙面前</span>
+        </label>
+        <input type="file" id="photo-input" accept="image/*" style="display:none">
+
+        <div class="stage" id="photo-stage" style="display:none">
+          <canvas id="photo-canvas"></canvas>
+          <div class="guide"></div>
+        </div>
+
+        <div class="rows">
+          <div class="row"><span class="k">规格</span><span class="v" id="opt-spec"></span></div>
+          <div class="row"><span class="k">背景</span><span class="v" id="opt-bg"></span></div>
+          <div class="row"><span class="k">颜色容差</span><span class="v" id="opt-tol"></span></div>
+          <div class="row"><span class="k">缩放</span><span class="v"><input type="range" class="range" id="photo-zoom" min="100" max="320" value="100"></span></div>
+        </div>
+
+        <div class="toolbar" style="padding-bottom:10px;"><button class="btn btn-sm" id="photo-change" style="display:none;">换一张照片</button></div>
+        <button class="btn-block" id="btn-photo" disabled>生成证件照</button>
+      </div>
+
+      <div class="status" id="photo-status"></div>
+      <div class="result" id="photo-result">
+        <div class="rt" id="photo-result-title">生成完成</div>
+        <img class="rthumb" id="photo-thumb" alt="证件照" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="max-height:300px;display:none;">
+        <div class="rw"><span class="nm" id="photo-result-name"></span><button class="linkbtn" id="photo-result-dl">保存</button></div>
+        <img class="rthumb" id="photo-sheet-thumb" alt="打印排版" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="max-height:220px;display:none;">
+        <div class="rw"><span class="nm" id="photo-sheet-name"></span><button class="linkbtn" id="photo-sheet-dl" style="background:#fff;color:var(--accent);border:1px solid #C3D2E2;">保存</button></div>
+      </div>
+
+      <div class="tip">手指拖动照片调整位置，虚线圈是脸部参考——<b>头顶留一点空，下巴略低于圈底</b>。<br>
+      换底色会<b>自动识别人像</b>：石头、树叶这类杂乱背景也能换掉，头发丝、毛领边缘保留半透明过渡。首次使用要下载一次人像模型（约 6MB），之后秒开；没网时会退回颜色识别，提示语会告诉你。<br>
+      打印版按 6 寸相纸（152×102mm）排好，拿去照相馆或自助机直接印，裁开就是标准尺寸。</div>
+    </div>
+  </section>
+
+  <!-- ===== 去水印 ===== -->
+  <section id="view-erase" class="view">
+    <div class="topbar" id="tb-erase">
+      <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1>去水印</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+    </div>
+
+    <div class="sec">
+      <div class="panel">
+        <label class="filebox" for="erase-input" id="erase-pick">
+          <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H4l9.5-9.5"/><path d="M20.5 8.5a2.1 2.1 0 0 0 0-3l-2-2a2.1 2.1 0 0 0-3 0L8 11l5 5 7.5-7.5z"/><path d="M4 20h16"/></svg></div>
+          <strong>选择图片</strong><span>用手指在要抹掉的地方涂一涂</span>
+        </label>
+        <input type="file" id="erase-input" accept="image/*" style="display:none">
+
+        <div class="stage" id="erase-stage" style="display:none">
+          <canvas id="erase-canvas"></canvas>
+        </div>
+
+        <div class="rows">
+          <div class="row"><span class="k">笔刷</span><span class="v"><input type="range" class="range" id="erase-brush" min="10" max="90" value="32"></span></div>
+          <div class="row"><span class="k">手势</span><span class="v" id="opt-gesture"></span></div>
+        </div>
+        <div class="toolbar" style="padding-bottom:12px;">
+          <button class="btn btn-sm" id="erase-undo">撤销一笔</button>
+          <button class="btn btn-sm" id="erase-reset">清空涂抹</button>
+          <button class="btn btn-sm" id="erase-change">换一张</button>
+        </div>
+
+        <button class="btn-block" id="btn-erase" disabled>抹掉涂选区域</button>
+      </div>
+
+      <div class="status" id="erase-status"></div>
+      <div class="result" id="erase-result">
+        <div class="rt" id="erase-result-title">处理完成</div>
+        <img class="rthumb" id="erase-thumb" alt="处理结果" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="display:none;">
+        <div class="rw"><span class="nm" id="erase-result-name"></span><button class="linkbtn" id="erase-result-dl">保存</button></div>
+      </div>
+
+      <div class="tip"><b>涂抹</b>状态下手指直接在图上是画笔；要滚动长图就切到<b>浏览</b>。<br>
+      原理是把涂到的像素用<b>周围颜色补齐</b>，所以：文字水印、日期戳、随手拍的杂物在<b>纯色或简单背景</b>上效果最好；复杂花纹、人脸、大面积区域救不回来，涂小一点、分几次做更稳。<br>
+      一次没干净就再来一遍：结果会留在画布上，接着涂接着抹即可。</div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+<div id="printroot"></div>
+<style id="pagestyle"></style>
+
+<script src="app.js"></script>
+</body>
+</html>
