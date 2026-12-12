@@ -43,15 +43,15 @@
 
       <button class="card" data-go="image">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l4.5-4.5 3 3L16 11l4 4.5"/></svg></div>
-        <div class="body"><div class="t">图片压缩</div>
-          <div class="d">批量压小体积，打包下载</div></div>
+        <div class="body"><div class="t">图片批量</div>
+          <div class="d">压缩、改尺寸、裁剪、转格式、批量改名</div></div>
         <span class="chev">›</span>
       </button>
 
       <button class="card" data-go="photo">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.2"/><path d="M4.5 20c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
         <div class="body"><div class="t">证件照</div>
-          <div class="d">换白蓝红底，出一寸二寸和打印版</div></div>
+          <div class="d">默认蓝底，自动抠人像，出单张和打印版</div></div>
         <span class="chev">›</span>
       </button>
 
@@ -61,6 +61,15 @@
           <div class="d">涂掉日期戳、水印、多余文字</div></div>
         <span class="chev">›</span>
       </button>
+
+      <div class="group-title">表格与识别</div>
+      <button class="card" data-go="excel"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></div><div class="body"><div class="t">Excel 工具</div><div class="d">合并、去重、筛选、按列拆分</div></div><span class="chev">›</span></button>
+      <button class="card" data-go="ocr"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 9h10M7 13h7M7 17h4"/></svg></div><div class="body"><div class="t">图片转文字</div><div class="d">中文识别，可复制、转 Word 或表格</div></div><span class="chev">›</span></button>
+      <button class="card" data-go="pdfplus"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17h6M12 13v8"/></svg></div><div class="body"><div class="t">PDF 增强</div><div class="d">页码、水印、旋转、删页调序、签名印章</div></div><span class="chev">›</span></button>
+      <div class="group-title">日常小工具</div>
+      <button class="card" data-go="qr"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div><div class="body"><div class="t">二维码</div><div class="d">生成二维码，也能识别图片里的码</div></div><span class="chev">›</span></button>
+      <button class="card" data-go="template"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div class="body"><div class="t">常用模板</div><div class="d">通知、申请、纪要、交接班，填完进 Word</div></div><span class="chev">›</span></button>
+      <button class="card ask-card" id="ask-home"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></svg></div><div class="body"><div class="t">问老弟</div><div class="d">把问题整理好，复制到 Muse 问；本页不耗额度</div></div><span class="chev">›</span></button>
     </div>
 
     <div class="foot-note">
@@ -90,7 +99,7 @@
           <button class="btn btn-sm" id="btn-tidy">整理空行</button>
           <button class="btn btn-sm" id="btn-punct">标点转中文</button>
           <button class="btn btn-sm" id="btn-rmb">金额大写</button>
-          <button class="btn btn-sm" id="btn-copy">复制全文</button>
+          <button class="btn btn-sm" id="btn-copy">复制全文</button><button class="btn btn-sm" id="btn-ask-word">问老弟</button>
         </div>
       </div>
       <input type="file" id="file" accept=".txt,text/plain" style="display:none">
@@ -311,7 +320,7 @@
   <section id="view-image" class="view">
     <div class="topbar" id="tb-image">
       <button class="iconbtn" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <h1>图片压缩</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
+      <h1>图片批量</h1><button class="iconbtn" data-back style="visibility:hidden"></button>
     </div>
 
     <div class="sec">
@@ -327,8 +336,11 @@
           <div class="row"><span class="k">最长边</span><span class="v" id="opt-maxside"></span></div>
           <div class="row"><span class="k">画质</span><span class="v" id="opt-quality"></span></div>
           <div class="row"><span class="k">格式</span><span class="v" id="opt-format"></span></div>
+          <div class="row"><span class="k">裁剪</span><span class="v" id="opt-crop"></span></div>
+          <div class="row"><span class="k">指定尺寸</span><span class="v"><input class="smallinput" id="img-width" type="number" min="0" placeholder="宽"><span class="muted">×</span><input class="smallinput" id="img-height" type="number" min="0" placeholder="高"><span class="muted">留空按最长边</span></span></div>
+          <div class="row"><span class="k">改名</span><span class="v"><input class="nameinput left" id="img-rename" placeholder="{原名}_{序号}" value="{原名}_{序号}"></span></div>
         </div>
-        <button class="btn-block" id="btn-image" disabled>压缩并下载</button>
+        <button class="btn-block" id="btn-image" disabled>处理并下载</button>
       </div>
       <div class="tip">多数图片能压掉一半左右的体积，<b>原图不会被改动</b>。多张图片会打包成一个 zip。</div>
     </div>
@@ -352,7 +364,7 @@
       <div class="panel">
         <label class="filebox" for="photo-input" id="photo-pick">
           <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.2"/><path d="M4.5 20c0-3.6 3.4-5.6 7.5-5.6s7.5 2 7.5 5.6"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
-          <strong>选择一张正面照</strong><span>正对镜头、光线均匀，最好站在干净墙面前</span>
+          <strong>选择一张正面照</strong><span>正对镜头、光线均匀；选图后先自动抠人像</span>
         </label>
         <input type="file" id="photo-input" accept="image/*" style="display:none">
 
@@ -364,11 +376,15 @@
         <div class="rows">
           <div class="row"><span class="k">规格</span><span class="v" id="opt-spec"></span></div>
           <div class="row"><span class="k">背景</span><span class="v" id="opt-bg"></span></div>
-          <div class="row"><span class="k">颜色容差</span><span class="v" id="opt-tol"></span></div>
-          <div class="row"><span class="k">缩放</span><span class="v"><input type="range" class="range" id="photo-zoom" min="100" max="320" value="100"></span></div>
+          <div class="row"><span class="k">大小</span><span class="v"><input type="range" class="range" id="photo-zoom" min="45" max="220" value="100"></span></div>
+          <div class="row" id="photo-fallback-row" style="display:none"><span class="k">备用</span><span class="v"><span class="muted">颜色容差</span><span id="opt-tol"></span></span></div>
         </div>
 
-        <div class="toolbar" style="padding-bottom:10px;"><button class="btn btn-sm" id="photo-change" style="display:none;">换一张照片</button></div>
+        <div class="toolbar" style="padding-bottom:10px;">
+          <button class="btn btn-sm" id="photo-auto" style="display:none;">自动对位</button>
+          <button class="btn btn-sm" id="photo-retry" style="display:none;">重新识别</button>
+          <button class="btn btn-sm" id="photo-change" style="display:none;">换一张照片</button>
+        </div>
         <button class="btn-block" id="btn-photo" disabled>生成证件照</button>
       </div>
 
@@ -381,9 +397,8 @@
         <div class="rw"><span class="nm" id="photo-sheet-name"></span><button class="linkbtn" id="photo-sheet-dl" style="background:#fff;color:var(--accent);border:1px solid #C3D2E2;">保存</button></div>
       </div>
 
-      <div class="tip">手指拖动照片调整位置，虚线圈是脸部参考——<b>头顶留一点空，下巴略低于圈底</b>。<br>
-      换底色会<b>自动识别人像</b>：石头、树叶这类杂乱背景也能换掉，头发丝、毛领边缘保留半透明过渡。首次使用要下载一次人像模型（约 6MB），之后秒开；没网时会退回颜色识别，提示语会告诉你。<br>
-      打印版按 6 寸相纸（152×102mm）排好，拿去照相馆或自助机直接印，裁开就是标准尺寸。</div>
+      <div class="tip"><b>预览就是生成效果。</b>选图后会先在手机本地识别人像，好了再生成，不会拿差结果糊弄。拖动可移动人物，滑杆可缩小放大；虚线圈只作脸部参考。<br>
+      首次识别要下载人像模型，之后浏览器会缓存。模型没连上时可点“重新识别”；实在不行再用颜色备用办法。打印版按 6 寸相纸排好，可直接打印裁切。</div>
     </div>
   </section>
 
@@ -398,21 +413,35 @@
       <div class="panel">
         <label class="filebox" for="erase-input" id="erase-pick">
           <div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H4l9.5-9.5"/><path d="M20.5 8.5a2.1 2.1 0 0 0 0-3l-2-2a2.1 2.1 0 0 0-3 0L8 11l5 5 7.5-7.5z"/><path d="M4 20h16"/></svg></div>
-          <strong>选择图片</strong><span>用手指在要抹掉的地方涂一涂</span>
+          <strong>选择图片</strong><span>可放大、框选、涂抹，处理后还能继续修</span>
         </label>
         <input type="file" id="erase-input" accept="image/*" style="display:none">
 
-        <div class="stage" id="erase-stage" style="display:none">
+        <div class="erase-tools" id="erase-tools" style="display:none">
+          <div class="seg erase-seg" id="opt-gesture"></div>
+          <div class="zoombar">
+            <button class="btn btn-sm" id="erase-zoom-out">－</button>
+            <span id="erase-zoom-label">100%</span>
+            <button class="btn btn-sm" id="erase-zoom-in">＋</button>
+            <button class="btn btn-sm" id="erase-fit">看全图</button>
+            <button class="btn btn-sm" id="erase-compare">按住看原图</button>
+          </div>
+        </div>
+        <div class="stage erase-stage" id="erase-stage" style="display:none">
           <canvas id="erase-canvas"></canvas>
+          <canvas id="erase-overlay"></canvas>
+          <div class="brush-ring" id="erase-ring"></div>
+          <div class="magnifier" id="erase-mag"><canvas id="erase-mag-canvas" width="112" height="112"></canvas></div>
         </div>
 
         <div class="rows">
-          <div class="row"><span class="k">笔刷</span><span class="v"><input type="range" class="range" id="erase-brush" min="10" max="90" value="32"></span></div>
-          <div class="row"><span class="k">手势</span><span class="v" id="opt-gesture"></span></div>
+          <div class="row"><span class="k">笔刷</span><span class="v brushrow"><span class="brush-dot" id="erase-brush-dot"></span><input type="range" class="range" id="erase-brush" min="8" max="110" value="36"><b id="erase-brush-label">36</b></span></div>
         </div>
-        <div class="toolbar" style="padding-bottom:12px;">
-          <button class="btn btn-sm" id="erase-undo">撤销一笔</button>
-          <button class="btn btn-sm" id="erase-reset">清空涂抹</button>
+        <div class="toolbar wrap" style="padding-bottom:12px;">
+          <button class="btn btn-sm" id="erase-undo">撤销</button>
+          <button class="btn btn-sm" id="erase-redo">重做</button>
+          <button class="btn btn-sm" id="erase-reset">清空选区</button>
+          <button class="btn btn-sm" id="erase-restore">恢复原图</button>
           <button class="btn btn-sm" id="erase-change">换一张</button>
         </div>
 
@@ -426,11 +455,111 @@
         <div class="rw"><span class="nm" id="erase-result-name"></span><button class="linkbtn" id="erase-result-dl">保存</button></div>
       </div>
 
-      <div class="tip"><b>涂抹</b>状态下手指直接在图上是画笔；要滚动长图就切到<b>浏览</b>。<br>
-      原理是把涂到的像素用<b>周围颜色补齐</b>，所以：文字水印、日期戳、随手拍的杂物在<b>纯色或简单背景</b>上效果最好；复杂花纹、人脸、大面积区域救不回来，涂小一点、分几次做更稳。<br>
-      一次没干净就再来一遍：结果会留在画布上，接着涂接着抹即可。</div>
+      <div class="tip"><b>涂抹</b>画住水印，<b>框选</b>适合日期戳和整行文字，<b>移动</b>可拖动画布；双指也能缩放。涂的时候上方有放大镜，不怕手指挡住。<br>
+      它用周围画面补齐，纯色和简单背景最好；复杂花纹、人脸和大面积遮挡只能尽量接近。处理后可继续涂，也可撤销或恢复原图。</div>
     </div>
   </section>
+
+  <!-- ===== Excel ===== -->
+  <section id="view-excel" class="view">
+    <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>Excel 工具</h1><span style="width:38px"></span></div>
+    <div class="sec"><div class="panel">
+      <label class="filebox" for="excel-input"><div class="fi">▦</div><strong>选择 Excel / CSV</strong><span>可多选；每个文件读取第一张表</span></label>
+      <input type="file" id="excel-input" accept=".xlsx,.xls,.csv" multiple style="display:none">
+      <div class="flist" id="excel-list"></div>
+      <div class="status" id="excel-info">导出的是纯数据表，原字体、颜色、图表和公式样式不会保留。</div>
+      <div class="rows">
+        <div class="row"><span class="k">处理</span><span class="v" id="excel-mode"></span></div>
+        <div class="row"><span class="k">依据列</span><span class="v"><select class="select" id="excel-column"><option value="">先选文件</option></select></span></div>
+        <div class="row" id="excel-filter-row"><span class="k">筛选</span><span class="v"><select class="select small" id="excel-op"><option value="contains">包含</option><option value="equals">等于</option><option value="gt">大于</option><option value="lt">小于</option><option value="notempty">不为空</option></select><input class="smallinput wide" id="excel-value" placeholder="填写内容"></span></div>
+        <div class="row"><span class="k">导出</span><span class="v" id="excel-format"></span></div>
+      </div>
+      <button class="btn-block" id="btn-excel" disabled>处理并下载</button>
+    </div><div class="prog" id="excel-prog"><i></i></div><div class="status" id="excel-status"></div>
+    <div class="result" id="excel-result"><div class="rt" id="excel-result-title">完成</div><div class="rw"><span class="nm" id="excel-result-name"></span><button class="linkbtn" id="excel-result-dl">下载</button></div></div>
+    <div class="tip">合并会按表头对齐；去重可选一列或整行；拆分会按所选列的值分成多张工作表。身份证号、长数字请在原表里设为文本，避免被 Excel 改样。</div></div>
+  </section>
+
+  <!-- ===== OCR ===== -->
+  <section id="view-ocr" class="view">
+    <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>图片转文字</h1><span style="width:38px"></span></div>
+    <div class="sec"><div class="panel">
+      <label class="filebox" for="ocr-input"><div class="fi">文</div><strong>选择图片</strong><span>中文优先，可多选逐张识别</span></label>
+      <input type="file" id="ocr-input" accept="image/*" multiple style="display:none">
+      <div class="flist" id="ocr-list"></div>
+      <div class="rows"><div class="row"><span class="k">方式</span><span class="v" id="ocr-mode"></span></div></div>
+      <button class="btn-block" id="btn-ocr" disabled>开始识别</button>
+      <div style="padding:0 14px 14px"><textarea class="outbox tall" id="ocr-text" placeholder="识别结果会出现在这里，可以直接改。"></textarea>
+      <div class="toolbar wrap" style="padding:8px 0 0"><button class="btn" id="ocr-copy">复制</button><button class="btn" id="ocr-toword">送去 Word</button><button class="btn" id="ocr-txt">下载 txt</button><button class="btn" id="ocr-xlsx">导出表格</button></div></div>
+    </div><div class="prog" id="ocr-prog"><i></i></div><div class="status" id="ocr-status">首次使用要下载中文识别组件，建议用 Wi-Fi；之后会缓存。图片不上传。</div>
+    <div class="tip">印刷字最稳，手写、倾斜、反光和太小的字容易错。表格模式是按文字位置拼的草稿，导出前请检查一遍。</div></div>
+  </section>
+
+  <!-- ===== PDF 增强 ===== -->
+  <section id="view-pdfplus" class="view">
+    <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>PDF 增强</h1><span style="width:38px"></span></div>
+    <div class="sec"><div class="panel">
+      <label class="filebox" for="pdfplus-input"><div class="fi">PDF</div><strong>选择 PDF</strong><span>页码、水印、旋转、删页调序、签名印章</span></label>
+      <input type="file" id="pdfplus-input" accept="application/pdf,.pdf" style="display:none">
+      <div class="flist" id="pdfplus-list"></div>
+      <div class="rows">
+        <div class="row"><span class="k">页序</span><span class="v"><input class="nameinput left" id="pdfplus-order" placeholder="留空不改；例 3,1,2,5-8"></span></div>
+        <div class="row"><span class="k">删页</span><span class="v"><input class="nameinput left" id="pdfplus-delete" placeholder="例 2,5-6"></span></div>
+        <div class="row"><span class="k">旋转</span><span class="v" id="pdfplus-rotate"></span></div>
+        <div class="row"><span class="k">页码</span><span class="v" id="pdfplus-pagenum"></span></div>
+        <div class="row"><span class="k">水印</span><span class="v"><input class="nameinput left" id="pdfplus-watermark" placeholder="留空不加；例 内部资料"></span></div>
+        <div class="row"><span class="k">签名/章</span><span class="v"><label class="btn btn-sm" for="pdfplus-stamp">选图片</label><input type="file" id="pdfplus-stamp" accept="image/*" style="display:none"><span class="muted" id="pdfplus-stamp-name">未选</span></span></div>
+        <div class="row"><span class="k">放置</span><span class="v"><select class="select small" id="pdfplus-stamp-page"><option value="last">最后一页</option><option value="first">第一页</option><option value="all">每一页</option></select><select class="select small" id="pdfplus-stamp-pos"><option value="br">右下</option><option value="bl">左下</option><option value="center">居中</option><option value="tr">右上</option></select></span></div>
+        <div class="row"><span class="k">大小</span><span class="v"><input type="range" class="range" id="pdfplus-stamp-size" min="12" max="60" value="28"></span></div>
+      </div>
+      <div class="sigbox"><div class="sig-head"><span>或在这里手写签名</span><button class="btn btn-sm" id="pdfplus-sig-clear">清空</button></div><canvas id="pdfplus-sig"></canvas></div>
+      <button class="btn-block" id="btn-pdfplus" disabled>生成新 PDF</button>
+    </div><div class="prog" id="pdfplus-prog"><i></i></div><div class="status" id="pdfplus-status"></div>
+    <div class="result" id="pdfplus-result"><div class="rt" id="pdfplus-result-title">完成</div><div class="rw"><span class="nm" id="pdfplus-result-name"></span><button class="linkbtn" id="pdfplus-result-dl">下载</button></div></div>
+    <div class="tip">有密码的 PDF 先解除密码。删页和调序不要同时填，避免把自己绕晕；水印会做成半透明图片贴到每页。</div></div>
+  </section>
+
+  <!-- ===== 二维码 ===== -->
+  <section id="view-qr" class="view">
+    <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>二维码</h1><span style="width:38px"></span></div>
+    <div class="sec"><div class="panel">
+      <div class="rows"><div class="row"><span class="k">内容</span><span class="v"><textarea class="mini-text" id="qr-text" placeholder="网址、文字、电话、Wi-Fi 信息都可以"></textarea></span></div>
+      <div class="row"><span class="k">大小</span><span class="v" id="qr-size"></span></div></div>
+      <button class="btn-block" id="btn-qr-make">生成二维码</button>
+      <div class="qr-out" id="qr-out" style="display:none"><canvas id="qr-canvas"></canvas><button class="btn" id="qr-download">保存 PNG</button></div>
+    </div></div>
+    <div class="sec"><div class="panel">
+      <label class="filebox" for="qr-input"><div class="fi">▣</div><strong>识别图片里的二维码</strong><span>选截图或照片</span></label>
+      <input type="file" id="qr-input" accept="image/*" style="display:none">
+      <div style="padding:0 14px 14px"><textarea class="outbox" id="qr-result" placeholder="识别结果会出现在这里"></textarea>
+      <div class="toolbar wrap" style="padding:8px 0 0"><button class="btn" id="qr-copy">复制结果</button><button class="btn" id="qr-open">打开链接</button></div></div>
+    </div><div class="status" id="qr-status"></div><div class="tip">生成和识别都在手机本地。识别只认二维码，不认普通条形码；图片太糊时先裁大一点再试。</div></div>
+  </section>
+
+  <!-- ===== 模板 ===== -->
+  <section id="view-template" class="view">
+    <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>常用模板</h1><span style="width:38px"></span></div>
+    <div class="sec"><div class="panel">
+      <div class="tplgrid" id="template-types"></div>
+      <div id="template-form" class="formbox"></div>
+      <div class="toolbar wrap" style="padding-bottom:12px"><button class="btn" id="template-clear">清空本模板</button><button class="btn" id="template-copy">复制成品</button></div>
+      <button class="btn-block" id="template-toword">生成并送去 Word</button>
+    </div>
+    <div class="sec-head" style="margin-top:16px"><span class="n">预览</span><span class="label">填完自动生成</span></div>
+    <textarea class="outbox tall" id="template-preview" readonly></textarea>
+    <div class="tip">草稿只存在这台手机浏览器里，不上传。换手机或清浏览器数据后草稿会没。</div></div>
+  </section>
+
+  <!-- ===== 问老弟 ===== -->
+  <div class="modal" id="ask-modal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-head"><h2>问老弟</h2><button class="iconbtn" id="ask-close">×</button></div>
+      <p class="muted">这个网页本身不连接老弟，也不耗 Muse 额度。把问题整理好，复制到 Muse 里粘贴，老弟就能接着处理。</p>
+      <textarea class="outbox" id="ask-text" placeholder="例如：帮我把这份通知改得更正式，并检查有没有错别字。"></textarea>
+      <div class="toolbar wrap" style="padding:10px 0 0"><button class="btn" id="ask-copy">复制问题</button><a class="btn link-like" href="https://muse.ai" target="_blank" rel="noopener">打开 Muse</a></div>
+      <div class="status" id="ask-status"></div>
+    </div>
+  </div>
 
 </div>
 <div class="toast" id="toast"></div>
