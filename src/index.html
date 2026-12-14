@@ -571,10 +571,11 @@
   <section id="view-qr" class="view">
     <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>二维码</h1><span style="width:38px"></span></div>
     <div class="sec"><div class="panel">
-      <div class="rows"><div class="row"><span class="k">内容</span><span class="v"><textarea class="mini-text" id="qr-text" placeholder="网址、文字、电话、Wi-Fi 信息都可以"></textarea></span></div>
+      <div class="rows"><div class="row"><span class="k">类型</span><span class="v" id="qr-type"></span></div>
       <div class="row"><span class="k">大小</span><span class="v" id="qr-size"></span></div></div>
+      <div class="formbox" id="qr-fields"></div>
       <button class="btn-block" id="btn-qr-make">生成二维码</button>
-      <div class="qr-out" id="qr-out" style="display:none"><canvas id="qr-canvas"></canvas><button class="btn" id="qr-download">保存 PNG</button></div>
+      <div class="qr-out" id="qr-out" style="display:none"><canvas id="qr-canvas" style="display:none"></canvas><img id="qr-img" alt="二维码"><div class="qr-decoded" id="qr-decoded"></div><button class="btn" id="qr-download">保存 PNG</button><div class="tip" style="padding:8px 0 0">手机上长按图片也能保存。微信扫一扫就能打开。</div></div>
     </div></div>
     <div class="sec"><div class="panel">
       <label class="filebox" for="qr-input"><div class="fi">▣</div><strong>识别图片里的二维码</strong><span>选截图或照片</span></label>

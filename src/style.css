@@ -214,7 +214,8 @@
 .form-row textarea{min-height:76px;resize:vertical;line-height:1.6;}
 .mini-text{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#FBFAF7;resize:vertical;}
 .qr-out{padding:0 14px 16px;text-align:center;}
-.qr-out canvas{display:block;margin:0 auto 12px;max-width:min(78vw,360px);height:auto;border:1px solid var(--line2);border-radius:12px;background:#fff;}
+.qr-out canvas,.qr-out img{display:block;margin:0 auto 12px;max-width:min(78vw,360px);width:100%;height:auto;border:1px solid var(--line2);border-radius:12px;background:#fff;image-rendering:pixelated;}
+.qr-decoded{font-size:12.5px;color:var(--ink2);word-break:break-all;white-space:pre-wrap;margin:0 auto 12px;max-width:420px;text-align:left;background:#FBFAF7;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;}
 .sigbox{margin:0 14px 4px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#FBFAF7;}
 .sig-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:12.5px;color:var(--ink2);}
 #pdfplus-sig{display:block;width:100%;height:150px;background:#fff;touch-action:none;}
