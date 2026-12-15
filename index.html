@@ -289,6 +289,12 @@
 .tsv-details{margin-top:12px;border:1px solid var(--line2);border-radius:11px;background:#FBFAF7;padding:10px;}
 .tsv-details summary{cursor:pointer;font-size:13px;color:var(--ink2);font-weight:600;}
 .tsv-details .outbox{margin-top:10px;min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;}
+
+/* CAD DXF */
+.dxf-info{margin:0 14px 12px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:#FBFAF7;font-size:12.5px;line-height:1.7;color:var(--ink2);word-break:break-all;}
+.dxf-stage{position:relative;height:min(56vh,520px);min-height:280px;margin:0 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;overflow:hidden;touch-action:none;cursor:grab;}
+.dxf-stage:active{cursor:grabbing;}
+#dxf-wrap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;}
 </style>
 </head>
 <body>
@@ -352,6 +358,7 @@
       <button class="card" data-go="pdfplus"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17h6M12 13v8"/></svg></div><div class="body"><div class="t">PDF 增强</div><div class="d">页码、水印、旋转、删页调序、签名印章</div></div><span class="chev">›</span></button>
       <div class="group-title">日常小工具</div>
       <button class="card" data-go="qr"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div><div class="body"><div class="t">二维码</div><div class="d">生成二维码，也能识别图片里的码</div></div><span class="chev">›</span></button>
+      <button class="card" data-go="dxf"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20L20 4"/><circle cx="7" cy="17" r="3.2"/><rect x="13" y="13" width="7" height="7"/><path d="M4 4h6M4 4v6"/></svg></div><div class="body"><div class="t">CAD 图纸 DXF</div><div class="d">查看 DXF 图纸，转 SVG / PDF / PNG</div></div><span class="chev">›</span></button>
       <button class="card" data-go="template"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div class="body"><div class="t">常用模板</div><div class="d">通知、申请、纪要、交接班，填完进 Word</div></div><span class="chev">›</span></button>
       <button class="card ask-card" id="ask-home"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></svg></div><div class="body"><div class="t">问老弟</div><div class="d">把问题整理好，复制到 Muse 问；本页不耗额度</div></div><span class="chev">›</span></button>
     </div>
@@ -858,6 +865,27 @@
       <div style="padding:0 14px 14px"><textarea class="outbox" id="qr-result" placeholder="识别结果会出现在这里"></textarea>
       <div class="toolbar wrap" style="padding:8px 0 0"><button class="btn" id="qr-copy">复制结果</button><button class="btn" id="qr-open">打开链接</button></div></div>
     </div><div class="status" id="qr-status"></div><div class="tip">生成和识别都在手机本地。识别只认二维码，不认普通条形码；图片太糊时先裁大一点再试。</div></div>
+  </section>
+
+  <!-- ===== CAD DXF ===== -->
+  <section id="view-dxf" class="view">
+    <div class="topbar"><button class="iconbtn" data-back>‹</button><h1>CAD 图纸 DXF</h1><span style="width:38px"></span></div>
+    <div class="sec"><div class="panel">
+      <label class="filebox" for="dxf-input"><div class="fi">▦</div><strong>选择 DXF 图纸</strong><span>AutoCAD / EPLAN 导出的 .dxf，手机本地解析不上传</span></label>
+      <input type="file" id="dxf-input" accept=".dxf,application/dxf,image/vnd.dxf" style="display:none">
+      <div class="toolbar wrap" style="padding-bottom:14px"><button class="btn" id="dxf-demo">先看一张示例图</button></div>
+      <div id="dxf-info" class="dxf-info" style="display:none"></div>
+      <div id="dxf-stage" class="dxf-stage" style="display:none"><div id="dxf-wrap"></div></div>
+      <div class="toolbar wrap" id="dxf-zoombar" style="display:none;padding:10px 14px 0">
+        <button class="btn" id="dxf-zout">－ 缩小</button><button class="btn" id="dxf-fit">适屏</button><button class="btn" id="dxf-zin">＋ 放大</button>
+      </div>
+      <div class="toolbar wrap" id="dxf-exportbar" style="display:none;padding:10px 14px 14px">
+        <button class="btn primary-outline" id="dxf-svg">保存 SVG</button>
+        <button class="btn primary-outline" id="dxf-png">保存 PNG</button>
+        <button class="btn primary-outline" id="dxf-pdf">保存 PDF</button>
+      </div>
+    </div><div class="status" id="dxf-status"></div>
+    <div class="tip">支持直线、多段线、圆、圆弧、椭圆、样条、文字、图块。DWG 是闭源格式打不开：在 AutoCAD / EPLAN 里另存为 DXF 再选进来；二进制 DXF 请另存为 ASCII DXF。图纸只在这台手机里处理，不上传。双指捏合或拖动可缩放平移看图。</div></div>
   </section>
 
   <!-- ===== 模板 ===== -->
@@ -1408,7 +1436,7 @@ function showResult(box, titleEl, nameEl, btnEl, blob, name, title, thumb) {
 /* =========================================================================
    路由
    ========================================================================= */
-var VIEWS = ['home', 'word', 'pdf', 'audio', 'image', 'photo', 'erase', 'excel', 'ocr', 'pdfplus', 'qr', 'template'];
+var VIEWS = ['home', 'word', 'pdf', 'audio', 'image', 'photo', 'erase', 'excel', 'ocr', 'pdfplus', 'qr', 'template', 'dxf'];
 /* 历史栈：首页一层、每个工具一层、弹窗再一层。
    安卓返回手势、浏览器后退、页面内返回按钮都走同一条 history.back()，
    先回上一层（关弹窗 / 回上一工具 / 回首页），在首页再返回才退出网页。 */
@@ -6630,6 +6658,560 @@ $('ask-copy').onclick=function(){
   copyText(t).then(function(){$('ask-status').textContent='已复制。打开 Muse 粘贴发送就行。';toast('问题已复制');},
     function(){$('ask-status').textContent='复制失败，请长按文字选择复制。';});
 };
+
+
+/* =========================================================================
+   CAD 图纸 DXF 查看与转换（纯前端本地解析，无依赖）
+   支持 LINE / LWPOLYLINE / POLYLINE / CIRCLE / ARC / ELLIPSE / SPLINE /
+   TEXT / MTEXT / INSERT 图块 / POINT / SOLID / 3DFACE / LEADER / DIMENSION 图块
+   ========================================================================= */
+var DXF = { prims: [], bounds: null, name: '', stats: null, s: 1, tx: 0, ty: 0, svgW: 0, svgH: 0 };
+
+var ACI = {1:'#e03131',2:'#d4a017',3:'#2f9e44',4:'#1098ad',5:'#1971c2',6:'#c2255c',7:'#111418',8:'#868e96',9:'#ced4da',
+  250:'#343a40',251:'#495057',252:'#868e96',253:'#adb5bd',254:'#dee2e6',255:'#f1f3f5'};
+function dxfColor(idx, trueColor, layerColor) {
+  if (trueColor != null && trueColor > 0) {
+    var r = (trueColor >> 16) & 255, g = (trueColor >> 8) & 255, b = trueColor & 255;
+    if (r > 235 && g > 235 && b > 235) return '#111418';
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+  if (idx == null || idx === 256 || idx === 0) idx = layerColor;
+  if (idx == null) return '#111418';
+  idx = Math.abs(idx);
+  if (ACI[idx]) return ACI[idx];
+  return 'hsl(' + ((idx * 137) % 360) + ',65%,42%)';
+}
+function dxfPairs(text) {
+  var lines = text.split(/\r\n|\r|\n/), pairs = [];
+  for (var i = 0; i + 1 < lines.length; i += 2) {
+    var code = parseInt(lines[i].trim(), 10);
+    if (isNaN(code)) { i -= 1; continue; }
+    pairs.push([code, lines[i + 1].replace(/\s+$/, '')]);
+  }
+  return pairs;
+}
+/* 把 pairs 切成实体流：[{type, pairs:[[code,val]...], map:{code:[val...]}}]，按 SECTION 分组 */
+function dxfSections(pairs) {
+  var sections = {}, cur = null, ent = null;
+  function flush() { if (ent && cur) { (sections[cur] = sections[cur] || []).push(ent); } ent = null; }
+  for (var i = 0; i < pairs.length; i++) {
+    var code = pairs[i][0], val = pairs[i][1];
+    if (code === 0) {
+      flush();
+      if (val === 'SECTION') {
+        var nm = (pairs[i + 1] && pairs[i + 1][0] === 2) ? pairs[i + 1][1].trim() : '';
+        cur = nm; i += 1; continue;
+      }
+      if (val === 'ENDSEC' || val === 'EOF') { cur = null; continue; }
+      ent = { type: val.trim(), pairs: [], map: {} };
+      continue;
+    }
+    if (ent) {
+      ent.pairs.push([code, val]);
+      (ent.map[code] = ent.map[code] || []).push(val);
+    }
+  }
+  flush();
+  return sections;
+}
+function dxfNum(ent, code, dft) {
+  var v = ent.map[code];
+  if (!v || v[0] === undefined) return dft;
+  var n = parseFloat(v[0]);
+  return isNaN(n) ? dft : n;
+}
+function dxfStr(ent, code, dft) {
+  var v = ent.map[code];
+  return (v && v[0] !== undefined) ? v[0] : (dft || '');
+}
+/* 按顺序取顶点序列（10/20 配对，42 为凸度 bulge） */
+function dxfVertices(ent) {
+  var pts = [], cur = null;
+  ent.pairs.forEach(function (pr) {
+    if (pr[0] === 10) { cur = { x: parseFloat(pr[1]) || 0, y: 0, bulge: 0 }; pts.push(cur); }
+    else if (pr[0] === 20 && cur) cur.y = parseFloat(pr[1]) || 0;
+    else if (pr[0] === 42 && cur) cur.bulge = parseFloat(pr[1]) || 0;
+  });
+  return pts;
+}
+function dxfBulgePts(p1, p2, bulge, out) {
+  if (!bulge) { out.push([p2.x, p2.y]); return; }
+  var dx = p2.x - p1.x, dy = p2.y - p1.y, chord = Math.hypot(dx, dy);
+  if (!chord) return;
+  var theta = 4 * Math.atan(bulge);
+  var r = chord / (2 * Math.sin(Math.abs(theta) / 2));
+  var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+  var d = Math.sqrt(Math.max(0, r * r - chord * chord / 4));
+  var ux = -dy / chord, uy = dx / chord;
+  var sign = bulge > 0 ? 1 : -1;
+  var cx = mx + sign * ux * d * (Math.abs(theta) > Math.PI ? -1 : 1);
+  var cy = my + sign * uy * d * (Math.abs(theta) > Math.PI ? -1 : 1);
+  var a1 = Math.atan2(p1.y - cy, p1.x - cx), a2 = Math.atan2(p2.y - cy, p2.x - cx);
+  var sweep = theta;
+  var steps = Math.max(4, Math.min(48, Math.round(Math.abs(sweep) / (Math.PI / 24))));
+  for (var i = 1; i <= steps; i++) {
+    var a = a1 + sweep * i / steps;
+    out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+}
+function dxfCleanText(s) {
+  return String(s || '')
+    .replace(/\\U\+([0-9A-Fa-f]{4})/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/%%[cCdD]/g, 'ø').replace(/%%[pP]/g, '±').replace(/%%[oOuU]/g, '')
+    .replace(/\\P/g, '\n').replace(/\\~/g, ' ')
+    .replace(/\{\\[^;{}]*;/g, '').replace(/[{}]/g, '')
+    .replace(/\\[A-Za-z][^;\\]*;/g, '').replace(/\\\\/g, '\\');
+}
+
+function dxfParse(text) {
+  var pairs = dxfPairs(text);
+  var sections = dxfSections(pairs);
+  var layers = {};
+  (sections.TABLES || []).forEach(function (e) {
+    if (e.type === 'LAYER') {
+      var nm = dxfStr(e, 2, '0');
+      layers[nm] = { color: dxfNum(e, 62, 7), off: dxfNum(e, 62, 7) < 0 || (dxfNum(e, 70, 0) & 1) === 1 };
+    }
+  });
+  var blocks = {}, curBlock = null;
+  (sections.BLOCKS || []).forEach(function (e) {
+    if (e.type === 'BLOCK') {
+      curBlock = { name: dxfStr(e, 2, '') || dxfStr(e, 3, ''), base: [dxfNum(e, 10, 0), dxfNum(e, 20, 0)], ents: [] };
+      blocks[curBlock.name] = curBlock;
+    } else if (e.type === 'ENDBLK') { curBlock = null; }
+    else if (curBlock) curBlock.ents.push(e);
+  });
+
+  var prims = [], unsupported = {}, entCount = 0;
+  var IDENT = [1, 0, 0, 1, 0, 0];
+  function xf(m, x, y) { return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; }
+  function compose(m, tx, ty, rotDeg, sx, sy) {
+    var r = (rotDeg || 0) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    var local = [c * sx, s * sx, -s * sy, c * sy, tx, ty];
+    return [
+      m[0] * local[0] + m[2] * local[1],
+      m[1] * local[0] + m[3] * local[1],
+      m[0] * local[2] + m[2] * local[3],
+      m[1] * local[2] + m[3] * local[3],
+      m[0] * local[4] + m[2] * local[5] + m[4],
+      m[1] * local[4] + m[3] * local[5] + m[5]
+    ];
+  }
+  function colorOf(e) {
+    var layer = layers[dxfStr(e, 8, '0')] || {};
+    return dxfColor(e.map[62] ? dxfNum(e, 62, null) : null,
+      e.map[420] ? dxfNum(e, 420, null) : null, layer.color);
+  }
+  function layerOff(e) { var l = layers[dxfStr(e, 8, '0')]; return !!(l && l.off); }
+  function addPath(pts, m, color, closed, fill) {
+    if (pts.length < 2 && !fill) return;
+    prims.push({ kind: 'path', pts: pts.map(function (p) { return xf(m, p[0], p[1]); }),
+      color: color, closed: !!closed, fill: !!fill });
+  }
+  function arcPts(cx, cy, r, a1, a2) {
+    var sweep = a2 - a1;
+    while (sweep <= 0) sweep += Math.PI * 2;
+    var steps = Math.max(6, Math.min(96, Math.round(sweep / (Math.PI / 36)))), pts = [];
+    for (var i = 0; i <= steps; i++) {
+      var a = a1 + sweep * i / steps;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    return pts;
+  }
+
+  function walk(ents, m, depth) {
+    for (var i = 0; i < ents.length; i++) {
+      var e = ents[i];
+      if (depth === 0) entCount++;
+      if (layerOff(e) && e.type !== 'INSERT') continue;
+      var color = colorOf(e);
+      switch (e.type) {
+        case 'LINE':
+          addPath([[dxfNum(e, 10, 0), dxfNum(e, 20, 0)], [dxfNum(e, 11, 0), dxfNum(e, 21, 0)]], m, color);
+          break;
+        case 'LWPOLYLINE': {
+          var vs = dxfVertices(e), closed = (dxfNum(e, 70, 0) & 1) === 1, pts = [];
+          if (vs.length) {
+            pts.push([vs[0].x, vs[0].y]);
+            for (var j = 1; j < vs.length; j++) dxfBulgePts(vs[j - 1], vs[j], vs[j - 1].bulge, pts);
+            if (closed && vs.length > 1) dxfBulgePts(vs[vs.length - 1], vs[0], vs[vs.length - 1].bulge, pts);
+          }
+          addPath(pts, m, color, closed);
+          break;
+        }
+        case 'POLYLINE': {
+          var pclosed = (dxfNum(e, 70, 0) & 1) === 1, vlist = [];
+          while (i + 1 < ents.length && ents[i + 1].type === 'VERTEX') {
+            i++;
+            vlist.push({ x: dxfNum(ents[i], 10, 0), y: dxfNum(ents[i], 20, 0), bulge: dxfNum(ents[i], 42, 0) });
+          }
+          if (i + 1 < ents.length && ents[i + 1].type === 'SEQEND') i++;
+          var ppts = [];
+          if (vlist.length) {
+            ppts.push([vlist[0].x, vlist[0].y]);
+            for (var k = 1; k < vlist.length; k++) dxfBulgePts(vlist[k - 1], vlist[k], vlist[k - 1].bulge, ppts);
+            if (pclosed && vlist.length > 1) dxfBulgePts(vlist[vlist.length - 1], vlist[0], vlist[vlist.length - 1].bulge, ppts);
+          }
+          addPath(ppts, m, color, pclosed);
+          break;
+        }
+        case 'CIRCLE':
+          addPath(arcPts(dxfNum(e, 10, 0), dxfNum(e, 20, 0), dxfNum(e, 40, 0), 0, Math.PI * 2), m, color, true);
+          break;
+        case 'ARC':
+          addPath(arcPts(dxfNum(e, 10, 0), dxfNum(e, 20, 0), dxfNum(e, 40, 0),
+            dxfNum(e, 50, 0) * Math.PI / 180, dxfNum(e, 51, 0) * Math.PI / 180), m, color);
+          break;
+        case 'ELLIPSE': {
+          var cx = dxfNum(e, 10, 0), cy = dxfNum(e, 20, 0);
+          var mx = dxfNum(e, 11, 0), my = dxfNum(e, 21, 0), ratio = dxfNum(e, 40, 1);
+          var a1 = dxfNum(e, 41, 0), a2 = dxfNum(e, 42, Math.PI * 2);
+          var sweep = a2 - a1; while (sweep <= 0) sweep += Math.PI * 2;
+          var epts = [], esteps = 72;
+          for (var q = 0; q <= esteps; q++) {
+            var t = a1 + sweep * q / esteps;
+            epts.push([cx + mx * Math.cos(t) - my * ratio * Math.sin(t),
+                       cy + mx * ratio * Math.sin(t) + my * Math.cos(t)]);
+          }
+          addPath(epts, m, color, sweep >= Math.PI * 2 - 0.01);
+          break;
+        }
+        case 'SPLINE': {
+          var fit = [], ctrl = [];
+          e.pairs.forEach(function (pr) {
+            if (pr[0] === 11) fit.push({ x: parseFloat(pr[1]) || 0, y: 0 });
+            else if (pr[0] === 21 && fit.length) fit[fit.length - 1].y = parseFloat(pr[1]) || 0;
+            else if (pr[0] === 10) ctrl.push({ x: parseFloat(pr[1]) || 0, y: 0 });
+            else if (pr[0] === 20 && ctrl.length) ctrl[ctrl.length - 1].y = parseFloat(pr[1]) || 0;
+          });
+          var src = fit.length >= 2 ? fit : ctrl;
+          var spts = src.map(function (p) { return [p.x, p.y]; });
+          if (fit.length < 2 && spts.length > 2) { /* 控制点 Chaikin 平滑两轮 */
+            for (var it = 0; it < 2; it++) {
+              var np = [spts[0]];
+              for (var w = 0; w < spts.length - 1; w++) {
+                np.push([spts[w][0] * 0.75 + spts[w + 1][0] * 0.25, spts[w][1] * 0.75 + spts[w + 1][1] * 0.25]);
+                np.push([spts[w][0] * 0.25 + spts[w + 1][0] * 0.75, spts[w][1] * 0.25 + spts[w + 1][1] * 0.75]);
+              }
+              np.push(spts[spts.length - 1]); spts = np;
+            }
+          }
+          addPath(spts, m, color, (dxfNum(e, 70, 0) & 1) === 1);
+          break;
+        }
+        case 'POINT':
+          prims.push({ kind: 'point', p: xf(m, dxfNum(e, 10, 0), dxfNum(e, 20, 0)), color: color });
+          break;
+        case 'SOLID': case '3DFACE': {
+          var sp = [[dxfNum(e, 10, 0), dxfNum(e, 20, 0)], [dxfNum(e, 11, 0), dxfNum(e, 21, 0)],
+                    [dxfNum(e, 13, 0), dxfNum(e, 23, 0)], [dxfNum(e, 12, 0), dxfNum(e, 22, 0)]];
+          addPath(sp, m, color, true, true);
+          break;
+        }
+        case 'LEADER': case 'MLINE': {
+          var lv = dxfVertices(e);
+          addPath(lv.map(function (p) { return [p.x, p.y]; }), m, color);
+          break;
+        }
+        case 'TEXT': case 'ATTRIB': case 'ATTDEF': {
+          var halign = dxfNum(e, 72, 0);
+          var tx = (halign > 0 && e.map[11]) ? dxfNum(e, 11, 0) : dxfNum(e, 10, 0);
+          var ty = (halign > 0 && e.map[21]) ? dxfNum(e, 21, 0) : dxfNum(e, 20, 0);
+          var tp = xf(m, tx, ty);
+          var tscale = Math.hypot(m[0], m[1]) || 1;
+          prims.push({ kind: 'text', p: tp, h: Math.abs(dxfNum(e, 40, 2.5)) * tscale,
+            rot: dxfNum(e, 50, 0) + Math.atan2(m[1], m[0]) * 180 / Math.PI,
+            str: dxfCleanText(dxfStr(e, 1, '')), color: color,
+            anchor: halign === 1 || halign === 4 ? 'middle' : (halign === 2 ? 'end' : 'start') });
+          break;
+        }
+        case 'MTEXT': {
+          var raw = (e.map[3] || []).join('') + dxfStr(e, 1, '');
+          var mp = xf(m, dxfNum(e, 10, 0), dxfNum(e, 20, 0));
+          var mscale = Math.hypot(m[0], m[1]) || 1;
+          var attach = dxfNum(e, 71, 1);
+          prims.push({ kind: 'text', p: mp, h: Math.abs(dxfNum(e, 40, 2.5)) * mscale,
+            rot: dxfNum(e, 50, 0) + Math.atan2(m[1], m[0]) * 180 / Math.PI,
+            str: dxfCleanText(raw), color: color,
+            anchor: (attach % 3 === 2) ? 'middle' : (attach % 3 === 0 ? 'end' : 'start') });
+          break;
+        }
+        case 'INSERT': {
+          var blk = blocks[dxfStr(e, 2, '')];
+          if (blk && depth < 8) {
+            var nm = compose(m, dxfNum(e, 10, 0), dxfNum(e, 20, 0), dxfNum(e, 50, 0),
+              dxfNum(e, 41, 1) || 1, dxfNum(e, 42, 1) || 1);
+            nm = compose(nm, -blk.base[0], -blk.base[1], 0, 1, 1);
+            walk(blk.ents, nm, depth + 1);
+          } else if (!blk) unsupported['INSERT(缺图块)'] = (unsupported['INSERT(缺图块)'] || 0) + 1;
+          break;
+        }
+        case 'DIMENSION': {
+          var dblk = blocks[dxfStr(e, 2, '')];
+          if (dblk && depth < 8) walk(dblk.ents, m, depth + 1);
+          else unsupported.DIMENSION = (unsupported.DIMENSION || 0) + 1;
+          break;
+        }
+        case 'VERTEX': case 'SEQEND': case 'ENDBLK': case 'BLOCK': break;
+        default:
+          unsupported[e.type] = (unsupported[e.type] || 0) + 1;
+      }
+    }
+  }
+  walk(sections.ENTITIES || [], IDENT, 0);
+
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  prims.forEach(function (p) {
+    var pts = p.pts || [p.p];
+    pts.forEach(function (q) {
+      if (q[0] < minX) minX = q[0]; if (q[0] > maxX) maxX = q[0];
+      if (q[1] < minY) minY = q[1]; if (q[1] > maxY) maxY = q[1];
+    });
+    if (p.kind === 'text') { maxY = Math.max(maxY, p.p[1] + p.h); maxX = Math.max(maxX, p.p[0] + p.h * String(p.str).length * 0.6); }
+  });
+  if (!isFinite(minX)) throw new Error('图纸里没找到能画的图形（可能全是填充/三维实体，或图层关闭）');
+  return { prims: prims, bounds: { minX: minX, minY: minY, maxX: maxX, maxY: maxY },
+    stats: { entities: entCount, prims: prims.length, layers: Object.keys(layers).length, unsupported: unsupported } };
+}
+
+function dxfSvg(widthPx) {
+  var b = DXF.bounds, pad = Math.max(b.maxX - b.minX, b.maxY - b.minY) * 0.03 + 1e-6;
+  var W = (b.maxX - b.minX) + pad * 2, H = (b.maxY - b.minY) + pad * 2;
+  var diag = Math.hypot(W, H), sw = diag / 900;
+  function X(x) { return (x - b.minX + pad).toFixed(3); }
+  function Y(y) { return (b.maxY - y + pad).toFixed(3); }
+  var out = [];
+  var wAttr = widthPx ? ' width="' + widthPx + '" height="' + Math.round(widthPx * H / W) + '"' : '';
+  out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W.toFixed(3) + ' ' + H.toFixed(3) + '"' + wAttr + '>');
+  out.push('<rect x="0" y="0" width="' + W.toFixed(3) + '" height="' + H.toFixed(3) + '" fill="#ffffff"/>');
+  DXF.prims.forEach(function (p) {
+    if (p.kind === 'path') {
+      var d = p.pts.map(function (q, i) { return (i ? 'L' : 'M') + X(q[0]) + ' ' + Y(q[1]); }).join('') + (p.closed ? 'Z' : '');
+      out.push('<path d="' + d + '" fill="' + (p.fill ? p.color : 'none') + '" stroke="' + p.color +
+        '" stroke-width="' + sw.toFixed(4) + '" stroke-linejoin="round" stroke-linecap="round"/>');
+    } else if (p.kind === 'point') {
+      out.push('<circle cx="' + X(p.p[0]) + '" cy="' + Y(p.p[1]) + '" r="' + (diag / 350).toFixed(4) + '" fill="' + p.color + '"/>');
+    } else if (p.kind === 'text' && p.str) {
+      var lines = String(p.str).split('\n');
+      var tspans = lines.map(function (ln, i) {
+        return '<tspan x="' + X(p.p[0]) + '" dy="' + (i ? (p.h * 1.25).toFixed(3) : '0') + '">' + xmlEsc(ln) + '</tspan>';
+      }).join('');
+      out.push('<text x="' + X(p.p[0]) + '" y="' + Y(p.p[1]) + '" font-size="' + p.h.toFixed(3) +
+        '" fill="' + p.color + '" text-anchor="' + p.anchor + '" font-family="sans-serif"' +
+        (p.rot ? ' transform="rotate(' + (-p.rot).toFixed(2) + ' ' + X(p.p[0]) + ' ' + Y(p.p[1]) + ')"' : '') +
+        '>' + tspans + '</text>');
+    }
+  });
+  out.push('</svg>');
+  DXF.svgW = W; DXF.svgH = H;
+  return out.join('\n');
+}
+
+function dxfApplyTransform() {
+  $('dxf-wrap').style.transform = 'translate(' + DXF.tx + 'px,' + DXF.ty + 'px) scale(' + DXF.s + ')';
+}
+function dxfFit() {
+  var stage = $('dxf-stage'), wrap = $('dxf-wrap');
+  var swd = stage.clientWidth || 340, sh = stage.clientHeight || 360;
+  wrap.style.width = swd + 'px';
+  var svgH = swd * DXF.svgH / DXF.svgW;
+  DXF.s = Math.min(1, sh / svgH);
+  DXF.tx = (swd - swd * DXF.s) / 2;
+  DXF.ty = (sh - svgH * DXF.s) / 2;
+  dxfApplyTransform();
+}
+function dxfZoom(factor, cx, cy) {
+  var stage = $('dxf-stage');
+  cx = cx == null ? stage.clientWidth / 2 : cx;
+  cy = cy == null ? stage.clientHeight / 2 : cy;
+  var ns = Math.max(0.05, Math.min(40, DXF.s * factor));
+  DXF.tx = cx - (cx - DXF.tx) * ns / DXF.s;
+  DXF.ty = cy - (cy - DXF.ty) * ns / DXF.s;
+  DXF.s = ns;
+  dxfApplyTransform();
+}
+function dxfShow(parsed, name) {
+  DXF.prims = parsed.prims; DXF.bounds = parsed.bounds; DXF.stats = parsed.stats; DXF.name = name;
+  var svg = dxfSvg(0);
+  $('dxf-wrap').innerHTML = svg;
+  var svgEl = $('dxf-wrap').querySelector('svg');
+  svgEl.style.width = '100%'; svgEl.style.height = 'auto'; svgEl.style.display = 'block';
+  $('dxf-stage').style.display = 'block';
+  $('dxf-zoombar').style.display = 'flex';
+  $('dxf-exportbar').style.display = 'flex';
+  var b = parsed.bounds, uns = Object.keys(parsed.stats.unsupported);
+  var info = '<strong>' + escHtml(name) + '</strong><br>图形 ' + parsed.stats.prims + ' 个 · 实体 ' +
+    parsed.stats.entities + ' 个 · 图层 ' + parsed.stats.layers + ' 个 · 范围 ' +
+    (b.maxX - b.minX).toFixed(1) + ' × ' + (b.maxY - b.minY).toFixed(1) + '（图纸单位）';
+  if (uns.length) info += '<br>未画出的类型：' + escHtml(uns.map(function (k) {
+    return k + '×' + parsed.stats.unsupported[k]; }).join('、')) + '（填充/三维等暂不支持，其余照常）';
+  var infoEl = $('dxf-info');
+  infoEl.innerHTML = info; infoEl.style.display = 'block';
+  requestAnimationFrame(dxfFit);
+}
+function dxfRaster(longSide, type, quality) {
+  return new Promise(function (res, rej) {
+    var aspect = DXF.svgH / DXF.svgW;
+    var w = aspect <= 1 ? longSide : Math.round(longSide / aspect);
+    var svg = dxfSvg(w);
+    var url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas');
+      c.width = w; c.height = Math.round(w * aspect);
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (blob) { blob ? res({ blob: blob, w: c.width, h: c.height }) : rej(new Error('导出失败')); }, type, quality);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('图纸渲染失败')); };
+    img.src = url;
+  });
+}
+function dxfPdfFromJpeg(jpegBytes, imgW, imgH) {
+  var landscape = imgW >= imgH;
+  var pageW = landscape ? 841.89 : 595.28, pageH = landscape ? 595.28 : 841.89, margin = 36;
+  var scale = Math.min((pageW - margin * 2) / imgW, (pageH - margin * 2) / imgH);
+  var dw = imgW * scale, dh = imgH * scale;
+  var dx = (pageW - dw) / 2, dy = (pageH - dh) / 2;
+  var enc = new TextEncoder();
+  var content = 'q ' + dw.toFixed(2) + ' 0 0 ' + dh.toFixed(2) + ' ' + dx.toFixed(2) + ' ' + dy.toFixed(2) + ' cm /Im0 Do Q';
+  var objs = [];
+  objs[1] = enc.encode('<< /Type /Catalog /Pages 2 0 R >>');
+  objs[2] = enc.encode('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  objs[3] = enc.encode('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH +
+    '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  var imgHead = enc.encode('<< /Type /XObject /Subtype /Image /Width ' + imgW + ' /Height ' + imgH +
+    ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\nstream\n');
+  var imgTail = enc.encode('\nendstream');
+  var imgObj = new Uint8Array(imgHead.length + jpegBytes.length + imgTail.length);
+  imgObj.set(imgHead, 0); imgObj.set(jpegBytes, imgHead.length); imgObj.set(imgTail, imgHead.length + jpegBytes.length);
+  objs[4] = imgObj;
+  objs[5] = enc.encode('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+  var parts = [enc.encode('%PDF-1.4\n')], offsets = [0], pos = parts[0].length;
+  for (var i = 1; i <= 5; i++) {
+    offsets[i] = pos;
+    var head = enc.encode(i + ' 0 obj\n'), tail = enc.encode('\nendobj\n');
+    parts.push(head, objs[i], tail);
+    pos += head.length + objs[i].length + tail.length;
+  }
+  var xrefPos = pos;
+  var xref = 'xref\n0 6\n0000000000 65535 f \n';
+  for (var j = 1; j <= 5; j++) xref += ('0000000000' + offsets[j]).slice(-10) + ' 00000 n \n';
+  xref += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+  parts.push(enc.encode(xref));
+  var total = parts.reduce(function (a, p) { return a + p.length; }, 0);
+  var out = new Uint8Array(total), at = 0;
+  parts.forEach(function (p) { out.set(p, at); at += p.length; });
+  return out;
+}
+function dxfBaseName() { return (DXF.name || '图纸').replace(/\.dxf$/i, ''); }
+
+$('dxf-input').addEventListener('change', function (ev) {
+  var file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  var status = $('dxf-status');
+  if (/\.dwg$/i.test(file.name)) {
+    status.textContent = '这是 DWG，闭源格式网页打不开。请在 AutoCAD / EPLAN 里另存为 DXF 再选进来。';
+    return;
+  }
+  status.textContent = '正在本地解析 ' + file.name + ' …';
+  readFile(file).then(function (buf) {
+    var bytes = new Uint8Array(buf);
+    var head = '';
+    for (var i = 0; i < Math.min(64, bytes.length); i++) head += String.fromCharCode(bytes[i]);
+    if (head.indexOf('AutoCAD Binary DXF') >= 0) throw new Error('这是二进制 DXF，请在 CAD 里另存为 ASCII DXF 再试');
+    if (/^AC10\d\d/.test(head)) throw new Error('这其实是 DWG 文件改了后缀，请在 CAD 里另存为 DXF');
+    var text = new TextDecoder('utf-8').decode(bytes);
+    var bad = (text.match(/�/g) || []).length;
+    if (bad > 20) { try { text = new TextDecoder('gb18030').decode(bytes); } catch (e) {} }
+    var parsed = dxfParse(text);
+    dxfShow(parsed, file.name);
+    status.textContent = '解析完成，文件没离开这台手机。可缩放看图，或保存 SVG / PNG / PDF。';
+  }).catch(function (err) {
+    status.textContent = '没打开：' + (err && err.message ? err.message : err);
+  });
+});
+$('dxf-demo').onclick = function () {
+  var demo = ['0','SECTION','2','ENTITIES',
+    '0','LWPOLYLINE','8','0','90','4','70','1','10','0','20','0','10','120','20','0','10','120','20','80','10','0','20','80',
+    '0','CIRCLE','8','0','62','1','10','35','20','40','40','22',
+    '0','ARC','8','0','62','5','10','85','20','40','40','18','50','30','51','300',
+    '0','LINE','8','0','62','3','10','10','20','10','11','110','21','70',
+    '0','TEXT','8','0','10','8','20','86','40','7','1','示例图纸 DXF 查看转换',
+    '0','TEXT','8','0','10','18','20','12','40','5','1','圆 R22',
+    '0','ENDSEC','0','EOF'].join('\n');
+  try {
+    dxfShow(dxfParse(demo), '示例图纸.dxf');
+    $('dxf-status').textContent = '这是示例图。选你自己的 DXF 文件就能看真图纸。';
+  } catch (err) { $('dxf-status').textContent = '示例图生成失败：' + err.message; }
+};
+$('dxf-zin').onclick = function () { dxfZoom(1.35); };
+$('dxf-zout').onclick = function () { dxfZoom(1 / 1.35); };
+$('dxf-fit').onclick = dxfFit;
+$('dxf-svg').onclick = function () {
+  if (!DXF.prims.length) return;
+  saveBlob(new Blob([dxfSvg(1600)], { type: 'image/svg+xml;charset=utf-8' }), dxfBaseName() + '.svg');
+  toast('SVG 已保存');
+};
+$('dxf-png').onclick = function () {
+  if (!DXF.prims.length) return;
+  $('dxf-status').textContent = '正在生成 PNG …';
+  dxfRaster(2400, 'image/png').then(function (r) {
+    saveBlob(r.blob, dxfBaseName() + '.png');
+    $('dxf-status').textContent = 'PNG 已保存（' + r.w + '×' + r.h + '）。';
+  }).catch(function (err) { $('dxf-status').textContent = 'PNG 失败：' + err.message; });
+};
+$('dxf-pdf').onclick = function () {
+  if (!DXF.prims.length) return;
+  $('dxf-status').textContent = '正在生成 PDF …';
+  dxfRaster(2480, 'image/jpeg', 0.92).then(function (r) {
+    return r.blob.arrayBuffer().then(function (buf) {
+      var pdf = dxfPdfFromJpeg(new Uint8Array(buf), r.w, r.h);
+      saveBlob(new Blob([pdf], { type: 'application/pdf' }), dxfBaseName() + '.pdf');
+      $('dxf-status').textContent = 'PDF 已保存（A4 ' + (r.w >= r.h ? '横版' : '竖版') + '，图纸铺满一页）。';
+    });
+  }).catch(function (err) { $('dxf-status').textContent = 'PDF 失败：' + err.message; });
+};
+/* 查看器手势：单指拖动、双指捏合、滚轮缩放 */
+(function () {
+  var stage = $('dxf-stage'), pointers = {}, pinchD = 0;
+  stage.addEventListener('pointerdown', function (ev) {
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    stage.setPointerCapture(ev.pointerId);
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      pinchD = Math.hypot(pointers[ids[0]].x - pointers[ids[1]].x, pointers[ids[0]].y - pointers[ids[1]].y);
+    }
+  });
+  stage.addEventListener('pointermove', function (ev) {
+    var p = pointers[ev.pointerId];
+    if (!p) return;
+    var ids = Object.keys(pointers);
+    if (ids.length === 1) {
+      DXF.tx += ev.clientX - p.x; DXF.ty += ev.clientY - p.y;
+      dxfApplyTransform();
+    }
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    if (ids.length === 2 && pinchD > 0) {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      var rect = stage.getBoundingClientRect();
+      dxfZoom(d / pinchD, (a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top);
+      pinchD = d;
+    }
+  });
+  function up(ev) { delete pointers[ev.pointerId]; pinchD = 0; }
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    var rect = stage.getBoundingClientRect();
+    dxfZoom(ev.deltaY < 0 ? 1.12 : 1 / 1.12, ev.clientX - rect.left, ev.clientY - rect.top);
+  }, { passive: false });
+})();
 
 /* =========================================================================
    初始化

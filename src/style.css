@@ -272,3 +272,9 @@
 .tsv-details{margin-top:12px;border:1px solid var(--line2);border-radius:11px;background:#FBFAF7;padding:10px;}
 .tsv-details summary{cursor:pointer;font-size:13px;color:var(--ink2);font-weight:600;}
 .tsv-details .outbox{margin-top:10px;min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;}
+
+/* CAD DXF */
+.dxf-info{margin:0 14px 12px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:#FBFAF7;font-size:12.5px;line-height:1.7;color:var(--ink2);word-break:break-all;}
+.dxf-stage{position:relative;height:min(56vh,520px);min-height:280px;margin:0 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;overflow:hidden;touch-action:none;cursor:grab;}
+.dxf-stage:active{cursor:grabbing;}
+#dxf-wrap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;}
